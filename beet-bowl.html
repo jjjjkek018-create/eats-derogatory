@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="recipe-id" content="beet-bowl">
+  <title>roasted beetroot & avocado plate — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipe-page { max-width: 800px; margin: 0 auto; padding: 24px 0 48px; }
+    .recipe-header { margin-bottom: 32px; }
+    .recipe-header .back-link { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-medium); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; transition: color 0.25s; }
+    .recipe-header .back-link:hover { color: var(--accent-coral); }
+    .recipe-header h1 { font-family: 'Viaoda Libre', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); line-height: 1.2; margin-bottom: 8px; }
+    .recipe-header .meta-line { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.85rem; color: var(--text-light); font-style: italic; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .serving-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--milk); border: 1px solid var(--border-soft); border-radius: 30px; padding: 4px; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; }
+    .serving-toggle button { background: none; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--text-medium); transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+    .serving-toggle button:hover { background: var(--tile-green); color: var(--text-dark); }
+    .serving-toggle .count { font-weight: 600; color: var(--text-dark); min-width: 20px; text-align: center; }
+    .recipe-image { width: 100%; height: 360px; background-size: cover; background-position: center; border-radius: var(--radius-tile); margin-bottom: 32px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block { background: var(--cream); border-radius: var(--radius-tile); padding: 28px 24px; margin-bottom: 28px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block h2 { font-family: 'Viaoda Libre', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-dark); margin-bottom: 16px; }
+    .section-block h3 { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); margin: 14px 0 8px; font-weight: 600; }
+    .section-block ul { list-style: none; padding: 0; }
+    .section-block li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+    .section-block li::before { content: '—'; position: absolute; left: 0; color: var(--border-strong); }
+    .section-block ol { padding-left: 24px; }
+    .section-block ol li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 6px 0; line-height: 1.5; }
+    .section-block ol li::before { content: none; }
+    .section-block p { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); line-height: 1.5; margin: 8px 0; }
+    .info-box { background: var(--milk); border-radius: var(--radius-shelf); padding: 20px 22px; margin: 16px 0; border: 1px dashed var(--border-soft); }
+    .info-box p { font-family: 'Neucha', cursive; font-size: 1rem; color: var(--text-medium); line-height: 1.5; margin: 6px 0; }
+    .info-box strong { color: var(--text-dark); }
+    .ingredient-amount { font-weight: 600; color: var(--text-dark); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-family: 'Neucha', cursive; font-size: 0.95rem; }
+    table th { text-align: left; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); padding: 6px 10px; border-bottom: 1px solid var(--border-soft); }
+    table td { padding: 6px 10px; color: var(--text-medium); border-bottom: 1px dotted var(--border-soft); }
+    table tr:last-child td { border-bottom: none; }
+    @media (max-width: 768px) { .recipe-image { height: 240px; } .section-block { padding: 20px 16px; } .recipe-header .meta-line { gap: 10px; } }
+    @media (max-width: 480px) { .recipe-image { height: 200px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode"><span class="icon">☀️</span><span>dark</span></button>
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+        <nav><ul>
+          <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+          <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+          <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+        </ul></nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language"><span>укр</span></button>
+      </div>
+    </header>
+    <main class="recipe-page">
+      <div class="recipe-header">
+        <a href="index.html" class="back-link" data-lang="en">← back to recipes</a>
+        <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад до рецептів</a>
+        <h1 data-lang="en">Roasted Beetroot & Avocado Plate with Crispy White Beans, Spiced Yogurt, Poached Egg & Chile-Honey</h1>
+        <h1 data-lang="uk" style="display:none;">Тарілка з печеним буряком і авокадо з хрусткою квасолею, пряним йогуртом, яйцем пашот і медово-чилі</h1>
+        <div class="meta-line">
+          <span data-lang="en">serves</span><span data-lang="uk" style="display:none;">порцій</span>
+          <div class="serving-toggle">
+            <button id="servingDown" aria-label="decrease servings">−</button>
+            <span class="count" id="servingCount">3</span>
+            <button id="servingUp" aria-label="increase servings">+</button>
+          </div>
+          <span data-lang="en">· 45 min</span><span data-lang="uk" style="display:none;">· 45 хв</span>
+        </div>
+      </div>
+      <div class="recipe-image" style="background-image:url('beet-bowl.jpeg');" role="img" aria-label="roasted beetroot and avocado plate"></div>
+
+      <section class="section-block" id="ingredientsSection"><h2 data-lang="en">Ingredients</h2><h2 data-lang="uk" style="display:none;">Інгредієнти</h2></section>
+
+      <section class="section-block"><h2 data-lang="en">Method</h2><h2 data-lang="uk" style="display:none;">Приготування</h2>
+        <h3 data-lang="en">1. Roast the beetroot</h3><h3 data-lang="uk" style="display:none;">1. Запечіть буряк</h3>
+        <p data-lang="en">Preheat oven to 220°C (425°F). Slice boiled beetroot into wedges about 2 cm thick. Toss with melted butter or oil. Spread in a single layer on a baking sheet. Roast 15–20 minutes. The edges will curl slightly, some surfaces will darken. Remove from oven. While still hot, toss with Adyghe salt in a bowl. Can be served warm or at room temperature.</p>
+        <p data-lang="uk" style="display:none;">Розігрійте духовку до 220°C. Наріжте варений буряк на дольки близько 2 см завтовшки. Перемішайте з розтопленим маслом або олією. Викладіть в один шар на деко. Запікайте 15–20 хвилин. Краї злегка загнуться, поверхні потемніють. Вийміть. Поки гарячий, перемішайте з адигейською сіллю.</p>
+        <h3 data-lang="en">2. Crisp the white beans</h3><h3 data-lang="uk" style="display:none;">2. Зробіть хрустку квасолю</h3>
+        <p data-lang="en">Drain the can of white beans. Save the tomato sauce in a small bowl. Heat a skillet over medium-high heat. Add butter or oil. When it shimmers, add the drained beans in a single layer. Don't crowd them. Let them cook undisturbed 3–4 minutes until the bottoms are golden and crisp. Shake the pan or flip gently. Crisp the other side 2–3 minutes. Add a pinch of smoked paprika if using. A crack of black pepper. Stir gently. Pour the reserved tomato sauce around the beans, not directly over them — this keeps the beans crisp on top. Let the sauce bubble and warm through 1–2 minutes. Remove from heat. Cover loosely to keep warm.</p>
+        <p data-lang="uk" style="display:none;">Злийте банку квасолі. Збережіть томатний соус. Розігрійте сковорідку на середньо-високому вогні. Додайте масло або олію. Коли заблищить, викладіть злиту квасолю в один шар. Готуйте 3–4 хвилини до золотистої хрусткої нижньої сторони. Переверніть. Зробіть хрусткою іншу сторону 2–3 хвилини. Додайте дрібку паприки. Перець. Влийте збережений соус навколо квасолі, не прямо на неї. Дайте соусу запузиритися 1–2 хвилини. Зніміть з вогню. Нещільно накрийте.</p>
+        <h3 data-lang="en">3. Make the spiced yogurt</h3><h3 data-lang="uk" style="display:none;">3. Зробіть пряний йогурт</h3>
+        <p data-lang="en">Whisk together Greek yogurt, Adyghe salt, and lemon juice. Add 1–2 teaspoons of water a little at a time until the yogurt is pourable but still thick. It should ribbon off the spoon, not run like water. Taste. Adjust. Set aside at room temperature.</p>
+        <p data-lang="uk" style="display:none;">Збийте грецький йогурт, адигейську сіль і лимонний сік. Додайте 1–2 чайні ложки води потроху до консистенції, що ллється стрічкою. Скуштуйте. Відкоригуйте. Відставте.</p>
+        <h3 data-lang="en">4. Make the chile-honey drizzle</h3><h3 data-lang="uk" style="display:none;">4. Зробіть медово-чилі drizzle</h3>
+        <p data-lang="en">Combine honey and chile flakes or hot sauce in a small saucepan. Warm gently until fluid and glossy. Do not boil. Set aside. If it stiffens before serving, warm it for 10 seconds.</p>
+        <p data-lang="uk" style="display:none;">З'єднайте мед і пластівці чилі або гострий соус у маленькому сотейнику. Обережно прогрійте до рідкого та блискучого стану. Не кип'ятіть. Відставте.</p>
+        <h3 data-lang="en">5. Poach the eggs</h3><h3 data-lang="uk" style="display:none;">5. Зробіть яйця пашот</h3>
+        <p data-lang="en">Bring a pot of water to a gentle simmer. Add vinegar. Crack each egg into a small ramekin. Stir the water to create a whirlpool. Slide the egg into the center. Cook 3 minutes for a runny yolk. Remove with a slotted spoon. Place on a paper towel briefly. Repeat for remaining eggs.</p>
+        <p data-lang="uk" style="display:none;">Доведіть каструлю води до легкого кипіння. Додайте оцет. Розбийте кожне яйце в маленьку піалу. Створіть вир у воді. Обережно випустіть яйце в центр. Варіть 3 хвилини. Вийміть шумівкою. Покладіть на паперовий рушник.</p>
+        <h3 data-lang="en">6. Prepare the avocado</h3><h3 data-lang="uk" style="display:none;">6. Підготуйте авокадо</h3>
+        <p data-lang="en">Just before assembling, halve and pit the avocados. Slice each half into thin fans or thick slices. Squeeze a little lemon juice over them. A pinch of flaky salt.</p>
+        <p data-lang="uk" style="display:none;">Безпосередньо перед збіркою розріжте авокадо навпіл і вийміть кісточку. Наріжте тонкими віялами або товстими скибками. Вичавіть трохи лимонного соку. Дрібка пластівчастої солі.</p>
+        <h3 data-lang="en">7. Assemble</h3><h3 data-lang="uk" style="display:none;">7. Зберіть</h3>
+        <p data-lang="en">Build three plates the same way. Place roasted beetroot wedges on one side, slightly overlapping. Place avocado slices beside or slightly overlapping the beetroot. Spoon crispy white beans in tomato sauce onto the plate. Let the sauce pool slightly. Keep the beans piled neatly. Draw a ribbon of spiced yogurt across the plate with the back of a spoon. Place 1–2 poached eggs on top of the beans or beside the beetroot. Drizzle the chile-honey in thin lines over the egg, across the beetroot, and onto the edge of the yogurt. Scatter fresh dill over everything. A final crack of black pepper. A final pinch of flaky salt on the egg and avocado. Serve immediately.</p>
+        <p data-lang="uk" style="display:none;">Зберіть три тарілки однаково. Викладіть дольки печеного буряка з одного боку, злегка внахлест. Викладіть скибки авокадо поруч. Викладіть хрустку квасолю в томатному соусі. Дайте соусу трохи розтектися. Проведіть стрічку пряного йогурту тильною стороною ложки. Покладіть 1–2 яйця пашот зверху на квасолю або поруч із буряком. Полийте медово-чилі тонкими лініями по яйцю, через буряк і на край йогурту. Посипте свіжим кропом. Фінальний дотик чорного перцю. Фінальна дрібка солі на яйце та авокадо. Подавайте негайно.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Short Version</h2><h2 data-lang="uk" style="display:none;">Коротка версія</h2>
+        <ol><li data-lang="en">Slice boiled beetroot. Roast at 220°C for 15–20 min. Toss with Adyghe salt.</li><li data-lang="uk" style="display:none;">Наріжте варений буряк. Запікайте при 220°C 15–20 хв. Перемішайте з адигейською сіллю.</li><li data-lang="en">Drain beans. Crisp in butter 3–4 min per side. Add tomato sauce around (not on) beans.</li><li data-lang="uk" style="display:none;">Злийте квасолю. Зробіть хрусткою на маслі 3–4 хв з кожного боку. Додайте соус навколо.</li><li data-lang="en">Whisk yogurt + Adyghe salt + lemon + water until pourable ribbon.</li><li data-lang="uk" style="display:none;">Збийте йогурт + адигейську сіль + лимон + воду до консистенції стрічки.</li><li data-lang="en">Warm honey + chile for drizzle.</li><li data-lang="uk" style="display:none;">Прогрійте мед + чилі для drizzle.</li><li data-lang="en">Poach eggs 3 min. Slice avocado, add lemon + salt.</li><li data-lang="uk" style="display:none;">Яйця пашот 3 хв. Наріжте авокадо, додайте лимон + сіль.</li><li data-lang="en">Beetroot → avocado → beans → yogurt ribbon → egg → chile-honey → dill → salt.</li><li data-lang="uk" style="display:none;">Буряк → авокадо → квасоля → стрічка йогурту → яйце → медово-чилі → кріп → сіль.</li></ol>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Presentation</h2><h2 data-lang="uk" style="display:none;">Подача</h2>
+        <p data-lang="en">Use large, flat plates — this is a composed plate, not a bowl. Place beetroot on one side so the deep crimson anchors the plate. Avocado beside it, pale green against red. Beans in a neat pile with glossy sauce pooling slightly. Draw one confident stroke of yogurt across the plate — don't drizzle it, place it with intention. Poached egg where it sits most proudly. Chile-honey in thin lines that catch the light. Dill scattered last, from a height. Salt on the yolk and avocado only.</p>
+        <p data-lang="uk" style="display:none;">Використовуйте великі плоскі тарілки — це скомпонована тарілка, не миска. Буряк з одного боку, щоб глибокий бордовий колір заякорив тарілку. Авокадо поруч, блідо-зелене проти червоного. Квасоля акуратною гіркою. Проведіть один впевнений рух йогуртом через тарілку. Яйце пашот там, де воно сидить найгордовитіше. Медово-чилі тонкими лініями. Кріп посипте останнім, з висоти. Сіль тільки на жовток і авокадо.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Substitutes</h2><h2 data-lang="uk" style="display:none;">Заміни</h2>
+        <table><thead><tr><th data-lang="en">Instead of</th><th data-lang="uk" style="display:none;">Замість</th><th data-lang="en">Use</th><th data-lang="uk" style="display:none;">Використайте</th></tr></thead><tbody>
+          <tr><td data-lang="en">Adyghe salt</td><td data-lang="uk" style="display:none;">Адигейської солі</td><td data-lang="en">Salt + garlic powder + ground coriander, or regular seasoned salt</td><td data-lang="uk" style="display:none;">Сіль + часниковий порошок + мелений коріандр, або звичайна приправлена сіль</td></tr>
+          <tr><td data-lang="en">White beans in tomato sauce</td><td data-lang="uk" style="display:none;">Квасолі в томаті</td><td data-lang="en">Plain white beans + 2–3 tbsp tomato paste thinned with water</td><td data-lang="uk" style="display:none;">Звичайна біла квасоля + 2–3 ст. л. томатної пасти з водою</td></tr>
+          <tr><td data-lang="en">Poached eggs</td><td data-lang="uk" style="display:none;">Яєць пашот</td><td data-lang="en">Fried eggs with crispy edges, soft-boiled eggs, or jammy 6-minute eggs</td><td data-lang="uk" style="display:none;">Смажені яйця з хрусткими краями, некруто або 6-хвилинні</td></tr>
+          <tr><td data-lang="en">Boiled beetroot</td><td data-lang="uk" style="display:none;">Вареного буряка</td><td data-lang="en">Raw beetroot (roast at 200°C for 45–60 min first), or vacuum-packed pre-cooked beets</td><td data-lang="uk" style="display:none;">Сирий буряк (запікайте при 200°C 45–60 хв), або вакуумований готовий</td></tr>
+          <tr><td data-lang="en">Avocado</td><td data-lang="uk" style="display:none;">Авокадо</td><td data-lang="en">Roasted sweet potato slices, or omit and double the beetroot</td><td data-lang="uk" style="display:none;">Запечений батат, або подвійте буряк</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Notes</h2><h2 data-lang="uk" style="display:none;">Нотатки</h2>
+        <div class="info-box">
+          <p data-lang="en"><strong>Adyghe salt</strong> is a Circassian blend of salt, garlic, coriander, and other spices. If you don't have it, mix salt with garlic powder and ground coriander, or just use salt and trust the rest of the dish. Beetroot and beans can be done ahead and reheated. Yogurt and chile-honey can sit at room temperature. Poach eggs and slice avocado at the last minute. Assembly takes 2 minutes per plate.</p>
+          <p data-lang="uk" style="display:none;"><strong>Адигейська сіль</strong> — черкеська суміш солі, часнику, коріандру та інших спецій. Якщо немає, змішайте сіль із часниковим порошком і меленим коріандром, або просто використайте сіль. Буряк і квасолю можна зробити заздалегідь. Йогурт і медово-чилі стоять при кімнатній температурі. Яйця та авокадо — в останню хвилину. Збірка займає 2 хвилини на тарілку.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="recipe-engine.js"></script>
+</body>
+</html>

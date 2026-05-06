@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="recipe-id" content="pasta">
+  <title>rustic tomato gemelli with parmesan & scallions — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipe-page { max-width: 800px; margin: 0 auto; padding: 24px 0 48px; }
+    .recipe-header { margin-bottom: 32px; }
+    .recipe-header .back-link { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-medium); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; transition: color 0.25s; }
+    .recipe-header .back-link:hover { color: var(--accent-coral); }
+    .recipe-header h1 { font-family: 'Viaoda Libre', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); line-height: 1.2; margin-bottom: 8px; }
+    .recipe-header .meta-line { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.85rem; color: var(--text-light); font-style: italic; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .serving-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--milk); border: 1px solid var(--border-soft); border-radius: 30px; padding: 4px; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; }
+    .serving-toggle button { background: none; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--text-medium); transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+    .serving-toggle button:hover { background: var(--tile-green); color: var(--text-dark); }
+    .serving-toggle .count { font-weight: 600; color: var(--text-dark); min-width: 20px; text-align: center; }
+    .recipe-image { width: 100%; height: 360px; background-size: cover; background-position: center; border-radius: var(--radius-tile); margin-bottom: 32px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block { background: var(--cream); border-radius: var(--radius-tile); padding: 28px 24px; margin-bottom: 28px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block h2 { font-family: 'Viaoda Libre', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-dark); margin-bottom: 16px; }
+    .section-block h3 { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); margin: 14px 0 8px; font-weight: 600; }
+    .section-block ul { list-style: none; padding: 0; }
+    .section-block li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+    .section-block li::before { content: '—'; position: absolute; left: 0; color: var(--border-strong); }
+    .section-block ol { padding-left: 24px; }
+    .section-block ol li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 6px 0; line-height: 1.5; }
+    .section-block ol li::before { content: none; }
+    .section-block p { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); line-height: 1.5; margin: 8px 0; }
+    .info-box { background: var(--milk); border-radius: var(--radius-shelf); padding: 20px 22px; margin: 16px 0; border: 1px dashed var(--border-soft); }
+    .info-box p { font-family: 'Neucha', cursive; font-size: 1rem; color: var(--text-medium); line-height: 1.5; margin: 6px 0; }
+    .info-box strong { color: var(--text-dark); }
+    .ingredient-amount { font-weight: 600; color: var(--text-dark); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-family: 'Neucha', cursive; font-size: 0.95rem; }
+    table th { text-align: left; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); padding: 6px 10px; border-bottom: 1px solid var(--border-soft); }
+    table td { padding: 6px 10px; color: var(--text-medium); border-bottom: 1px dotted var(--border-soft); }
+    table tr:last-child td { border-bottom: none; }
+    @media (max-width: 768px) { .recipe-image { height: 240px; } .section-block { padding: 20px 16px; } .recipe-header .meta-line { gap: 10px; } }
+    @media (max-width: 480px) { .recipe-image { height: 200px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode"><span class="icon">☀️</span><span>dark</span></button>
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+        <nav><ul>
+          <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+          <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+          <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+        </ul></nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language"><span>укр</span></button>
+      </div>
+    </header>
+    <main class="recipe-page">
+      <div class="recipe-header">
+        <a href="index.html" class="back-link" data-lang="en">← back to recipes</a>
+        <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад до рецептів</a>
+        <h1 data-lang="en">Rustic Tomato Gemelli with Parmesan & Scallions</h1>
+        <h1 data-lang="uk" style="display:none;">Сільські томатні джемеллі з пармезаном і зеленою цибулею</h1>
+        <div class="meta-line">
+          <span data-lang="en">serves</span><span data-lang="uk" style="display:none;">порцій</span>
+          <div class="serving-toggle">
+            <button id="servingDown" aria-label="decrease servings">−</button>
+            <span class="count" id="servingCount">2</span>
+            <button id="servingUp" aria-label="increase servings">+</button>
+          </div>
+          <span data-lang="en">· 20 min</span><span data-lang="uk" style="display:none;">· 20 хв</span>
+        </div>
+      </div>
+      <div class="recipe-image" style="background-image:url('pasta.jpeg');" role="img" aria-label="rustic tomato gemelli with parmesan and scallions"></div>
+
+      <section class="section-block" id="ingredientsSection"><h2 data-lang="en">Ingredients</h2><h2 data-lang="uk" style="display:none;">Інгредієнти</h2></section>
+
+      <section class="section-block"><h2 data-lang="en">Method</h2><h2 data-lang="uk" style="display:none;">Приготування</h2>
+        <h3 data-lang="en">1. Start the pasta water</h3><h3 data-lang="uk" style="display:none;">1. Поставте воду для пасти</h3>
+        <p data-lang="en">Bring a large pot of salted water to a boil. The water should taste like the sea — about 1 tbsp salt per gallon. Add the pasta and cook according to package instructions until al dente, usually 10–12 minutes for Gemelli.</p>
+        <p data-lang="uk" style="display:none;">Доведіть до кипіння велику каструлю підсоленої води. Вода має бути солоною як море — близько 1 ст. л. солі на 4 літри. Додайте пасту та варіть до аль денте, зазвичай 10–12 хвилин для джемеллі.</p>
+        <h3 data-lang="en">2. Make the sauce</h3><h3 data-lang="uk" style="display:none;">2. Зробіть соус</h3>
+        <p data-lang="en">While the pasta cooks, heat olive oil in a large skillet over medium heat. Add diced onion and cook 5–7 minutes until very soft and translucent, almost melting. Add minced garlic and red pepper flakes (if using). Cook 30 seconds. Push the onions aside, add tomato paste, and fry it in the oil for 1 minute until it turns a deep brick-red color. Pour in crushed tomatoes. Add dried oregano, salt, and pepper. Reduce heat to low and simmer 10 minutes while the pasta finishes.</p>
+        <p data-lang="uk" style="display:none;">Поки вариться паста, розігрійте оливкову олію у великій сковорідці на середньому вогні. Додайте нарізану цибулю та готуйте 5–7 хвилин до дуже м'якого, майже розплавленого стану. Додайте подрібнений часник і пластівці червоного перцю. Готуйте 30 секунд. Посуньте цибулю вбік, додайте томатну пасту та смажте в олії 1 хвилину до цегляно-червоного кольору. Влийте подрібнені томати. Додайте орегано, сіль і перець. Зменшіть вогонь і тушкуйте 10 хвилин.</p>
+        <h3 data-lang="en">3. Combine</h3><h3 data-lang="uk" style="display:none;">3. З'єднайте</h3>
+        <p data-lang="en">Before draining the pasta, scoop out ¼ cup of the starchy pasta water and set aside. Drain the pasta — do not rinse it. Add the cooked pasta directly into the skillet with the sauce. Turn the heat to medium-high. Add a splash of the reserved pasta water. Toss vigorously for 1 minute. The pasta water, sauce, and pasta starch will emulsify into a glossy, velvety texture, not watery.</p>
+        <p data-lang="uk" style="display:none;">Перед зливанням зачерпніть ¼ склянки крохмальної води та відставте. Злийте пасту — не промивайте. Додайте зварену пасту прямо в сковорідку з соусом. Збільшіть вогонь до середньо-високого. Додайте краплю збереженої води. Енергійно перемішуйте 1 хвилину. Вода, соус і крохмаль емульгуються в глянцеву оксамитову текстуру.</p>
+        <h3 data-lang="en">4. Plate</h3><h3 data-lang="uk" style="display:none;">4. Сервіруйте</h3>
+        <p data-lang="en">Use tongs to twirl the pasta into a nest in the center of the bowl. Do not stir the cheese in yet. Sprinkle grated Parmesan generously over the top. Let it melt slightly from the heat of the pasta. Pile fresh chopped scallions directly on top of the cheese. Crack fresh black pepper over the scallions. Serve immediately.</p>
+        <p data-lang="uk" style="display:none;">Щипцями накрутіть пасту в гніздо в центрі тарілки. Не вмішуйте сир поки що. Щедро посипте тертим пармезаном зверху. Дайте йому злегка розтанути від тепла пасти. Викладіть свіжу нарізану зелену цибулю прямо на сир. Змеліть чорний перець поверх. Подавайте негайно.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Short Version</h2><h2 data-lang="uk" style="display:none;">Коротка версія</h2>
+        <ol><li data-lang="en">Boil salted water. Cook Gemelli until al dente.</li><li data-lang="uk" style="display:none;">Закип'ятіть підсолену воду. Зваріть джемеллі до аль денте.</li><li data-lang="en">Sauté onion 5–7 min until very soft. Add garlic + red pepper flakes 30 sec.</li><li data-lang="uk" style="display:none;">Обсмажте цибулю 5–7 хв до дуже м'якого стану. Додайте часник + пластівці перцю 30 сек.</li><li data-lang="en">Push aside. Fry tomato paste 1 min until brick-red. Add crushed tomatoes + oregano.</li><li data-lang="uk" style="display:none;">Посуньте вбік. Смажте томатну пасту 1 хв до цегляного кольору. Додайте томати + орегано.</li><li data-lang="en">Simmer 10 min. Reserve ¼ cup pasta water before draining.</li><li data-lang="uk" style="display:none;">Тушкуйте 10 хв. Збережіть ¼ склянки води перед зливанням.</li><li data-lang="en">Add pasta to sauce + splash pasta water. Toss vigorously 1 min until glossy.</li><li data-lang="uk" style="display:none;">Додайте пасту в соус + краплю води. Енергійно перемішуйте 1 хв до глянцю.</li><li data-lang="en">Twirl into bowls. Cheese on top (don't stir). Scallions. Pepper. Go.</li><li data-lang="uk" style="display:none;">Накрутіть у тарілки. Сир зверху (не вмішуйте). Зелена цибуля. Перець. Вперед.</li></ol>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Presentation</h2><h2 data-lang="uk" style="display:none;">Подача</h2>
+        <p data-lang="en">Use a shallow bowl. Twirl the pasta into a nest — the corkscrew shape holds the sauce in its grooves. Grate Parmesan over the top while the pasta is still steaming so it begins to melt on contact. Pile the scallions high — they're not a garnish, they're a component. Crack black pepper last so it sits on the scallions and catches the light. Serve immediately while the sauce is still glossy.</p>
+        <p data-lang="uk" style="display:none;">Використовуйте неглибоку миску. Накрутіть пасту в гніздо — гвинтова форма утримує соус у борозенках. Натріть пармезан зверху, поки паста парує. Викладіть зелену цибулю щедро — це не гарнір, це компонент. Чорний перець останнім, щоб він лежав на цибулі. Подавайте негайно, поки соус глянцевий.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Substitutes</h2><h2 data-lang="uk" style="display:none;">Заміни</h2>
+        <table><thead><tr><th data-lang="en">Instead of</th><th data-lang="uk" style="display:none;">Замість</th><th data-lang="en">Use</th><th data-lang="uk" style="display:none;">Використайте</th></tr></thead><tbody>
+          <tr><td data-lang="en">Gemelli</td><td data-lang="uk" style="display:none;">Джемеллі</td><td data-lang="en">Fusilli, cavatappi, penne — anything with twists and grooves. Long pasta works but won't trap the sauce the same way.</td><td data-lang="uk" style="display:none;">Фузіллі, каватаппі, пенне — все з гвинтами та борозенками. Довга паста працює, але не утримує соус так само.</td></tr>
+          <tr><td data-lang="en">Crushed tomatoes</td><td data-lang="uk" style="display:none;">Подрібнених томатів</td><td data-lang="en">Whole canned tomatoes crushed by hand (more rustic), or fresh tomatoes in summer (peel first, cook longer)</td><td data-lang="uk" style="display:none;">Цілі консервовані томати, роздавлені руками (сільськіші), або свіжі влітку (очистіть, готуйте довше)</td></tr>
+          <tr><td data-lang="en">Parmesan</td><td data-lang="uk" style="display:none;">Пармезану</td><td data-lang="en">Pecorino (sharper), Grana Padano (milder). Pre-shredded cheese won't melt properly — grate it fresh.</td><td data-lang="uk" style="display:none;">Пекоріно (гостріше), грана падано (м'якше). Попередньо натертий сир не плавиться правильно — натріть свіжим.</td></tr>
+          <tr><td data-lang="en">Scallions</td><td data-lang="uk" style="display:none;">Зеленої цибулі</td><td data-lang="en">Chives (direct substitute), fresh parsley, or a handful of torn basil</td><td data-lang="uk" style="display:none;">Шніт-цибуля (пряма заміна), свіжа петрушка або жменя рваного базиліку</td></tr>
+          <tr><td data-lang="en">Red pepper flakes</td><td data-lang="uk" style="display:none;">Пластівців перцю</td><td data-lang="en">Skip entirely, or use a pinch of cayenne. The dish doesn't need heat — a tiny pinch just makes the tomato taste more like tomato.</td><td data-lang="uk" style="display:none;">Пропустіть взагалі або використайте дрібку кайєну. Страва не потребує гостроти — крихітна дрібка просто робить смак томату більш томатним.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Notes</h2><h2 data-lang="uk" style="display:none;">Нотатки</h2>
+        <div class="info-box">
+          <p data-lang="en"><strong>Don't skip frying the tomato paste.</strong> One minute in hot oil transforms it from raw and tinny to deep and savory — this is where the sauce gets its color and backbone. <strong>Freshly grated Parmesan only.</strong> Pre-shredded cheese has anti-caking agents that prevent proper melting. <strong>Scallions are a component, not a garnish.</strong> The green parts only — white parts are harsher raw. Leftovers keep 3 days in the fridge. Reheat in a pan with a splash of water. Add fresh scallions and cheese after reheating, not before.</p>
+          <p data-lang="uk" style="display:none;"><strong>Не пропускайте обсмажування томатної пасти.</strong> Одна хвилина в гарячій олії перетворює її з сирої та металевої на глибоку та насичену — тут соус отримує свій колір і основу. <strong>Тільки свіжонатертий пармезан.</strong> Попередньо натертий сир містить антизлежувальні агенти, які заважають правильному плавленню. <strong>Зелена цибуля — компонент, а не гарнір.</strong> Тільки зелені частини — білі різкіші сирими. Залишки зберігаються 3 дні в холодильнику. Розігрівайте в сковорідці з краплею води. Додавайте свіжу цибулю та сир після розігрівання, не до.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="recipe-engine.js"></script>
+</body>
+</html>

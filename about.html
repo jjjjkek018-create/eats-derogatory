@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>about — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+    .about-page .back-link {
+      font-family: 'Montserrat Alternates', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-medium);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 28px;
+      transition: color 0.25s;
+    }
+    .about-page .back-link:hover {
+      color: var(--accent-coral);
+    }
+    .section-block {
+      background: var(--cream);
+      border-radius: var(--radius-tile);
+      padding: 28px 24px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+    .section-block h2 {
+      font-family: 'Viaoda Libre', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .section-block h3 {
+      font-family: 'Montserrat Alternates', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-coral);
+      margin: 20px 0 8px;
+      font-weight: 600;
+    }
+    .section-block p {
+      font-family: 'Neucha', cursive;
+      font-size: 1.1rem;
+      color: var(--text-medium);
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+    .section-block p strong {
+      color: var(--text-dark);
+    }
+    .highlight-box {
+      background: var(--milk);
+      border-radius: var(--radius-shelf);
+      padding: 22px 24px;
+      margin: 20px 0;
+      border: 1px dashed var(--border-soft);
+    }
+    .highlight-box p {
+      font-family: 'Neucha', cursive;
+      font-size: 1.05rem;
+      color: var(--text-medium);
+      line-height: 1.5;
+      margin: 8px 0;
+    }
+    .highlight-box p strong {
+      color: var(--text-dark);
+    }
+    .belief-list {
+      list-style: none;
+      padding: 0;
+    }
+    .belief-list li {
+      font-family: 'Neucha', cursive;
+      font-size: 1.1rem;
+      color: var(--text-medium);
+      padding: 8px 0 8px 24px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .belief-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-coral);
+      font-weight: bold;
+    }
+    @media (max-width: 768px) {
+      .about-page {
+        padding: 16px 0 32px;
+      }
+      .section-block {
+        padding: 20px 16px;
+      }
+      .section-block h2 {
+        font-size: 1.5rem;
+      }
+      .section-block p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode">
+    <span class="icon">☀️</span>
+    <span>dark</span>
+  </button>
+
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+            <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+            <li><a href="about.html" class="active" data-lang="en">about</a><a href="about.html" class="active" data-lang="uk" style="display:none;">про нас</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language">
+          <span>укр</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="about-page">
+      <a href="index.html" class="back-link" data-lang="en">← back to home</a>
+      <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад на головну</a>
+
+      <section class="section-block">
+        <h2 data-lang="en">what this is</h2>
+        <h2 data-lang="uk" style="display:none;">що це таке</h2>
+        <p data-lang="en">this is a recipe website created by a 17-year-old who lives with their parents and does not have access to anything fancy. no specialty stores. no imported ingredients. no equipment that costs more than rent. the kitchen is shared. the budget is whatever was left after everything else. the ingredient list is whatever was already in the fridge.</p>
+        <p data-lang="uk" style="display:none;">це сайт рецептів, створений 17-річною людиною, яка живе з батьками і не має доступу до чогось fancy. жодних спеціалізованих магазинів. жодних імпортних інгредієнтів. жодного обладнання, яке коштує більше за оренду. список інгредієнтів — те, що вже було в холодильнику.</p>
+      </section>
+
+      <section class="section-block">
+        <h2 data-lang="en">why this exists</h2>
+        <h2 data-lang="uk" style="display:none;">чому це існує</h2>
+        <p data-lang="en">most recipe websites assume you have things. they assume you have a well-stocked pantry, a car to drive to the store, money for fresh herbs, and the energy to cook after an eight-hour shift or a full day of school. they assume you have a kitchen to yourself and no one asking when dinner will be ready.</p>
+        <p data-lang="uk" style="display:none;">більшість сайтів із рецептами припускають, що у вас є речі. вони припускають, що у вас заповнена комора, машина до магазину, гроші на свіжу зелень і енергія готувати після восьмигодинної зміни або повного дня школи. вони припускають, що кухня тільки ваша і ніхто не питає, коли буде вечеря.</p>
+        <p data-lang="en">this website assumes none of that. it assumes you have a corner store, a shared fridge, a few basic staples, and the desire to eat something good without overcomplicating your life.</p>
+        <p data-lang="uk" style="display:none;">цей сайт не припускає нічого з цього. він припускає, що у вас є магазин на розі, спільний холодильник, кілька базових продуктів і бажання з'їсти щось хороше, не ускладнюючи собі життя.</p>
+      </section>
+
+      <section class="section-block">
+        <h2 data-lang="en">what we believe</h2>
+        <h2 data-lang="uk" style="display:none;">у що ми віримо</h2>
+        <ul class="belief-list">
+          <li data-lang="en">butter is a valid answer to most cooking problems.</li>
+          <li data-lang="uk" style="display:none;">масло — це валідна відповідь на більшість кулінарних проблем.</li>
+          <li data-lang="en">kefir works where cream works, and it's cheaper.</li>
+          <li data-lang="uk" style="display:none;">кефір працює там, де працюють вершки, і він дешевший.</li>
+          <li data-lang="en">caramelized onions are always worth the hour.</li>
+          <li data-lang="uk" style="display:none;">карамелізована цибуля завжди варта години.</li>
+          <li data-lang="en">canned beans in tomato sauce are a foundation, not a shortcut.</li>
+          <li data-lang="uk" style="display:none;">консервована квасоля в томатному соусі — це основа, а не скорочення.</li>
+          <li data-lang="en">a crispy egg with a runny yolk makes anything a meal.</li>
+          <li data-lang="uk" style="display:none;">хрустке яйце з рідким жовтком робить будь-що стравою.</li>
+          <li data-lang="en">you don't need a recipe blog that makes you feel inadequate. you need one that says "here, use what you have."</li>
+          <li data-lang="uk" style="display:none;">вам не потрібен блог із рецептами, який змушує вас почуватися недостатнім. вам потрібен той, що каже: "ось, використай те, що маєш".</li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <h2 data-lang="en">the name</h2>
+        <h2 data-lang="uk" style="display:none;">назва</h2>
+        <p data-lang="en">"eats. (derogatory)" is a joke about how we talk about food online. everything is either a divine experience or an ironic trainwreck. this website is neither. it's just food. made with what's available. documented without pretense. the "(derogatory)" is there because we're not taking ourselves seriously, and neither should you.</p>
+        <p data-lang="uk" style="display:none;">"eats. (derogatory)" — це жарт про те, як ми говоримо про їжу онлайн. все або божественний досвід, або іронічна катастрофа. цей сайт — ні те, ні інше. це просто їжа. зроблена з того, що є. задокументована без претензій. "(derogatory)" тут, бо ми не сприймаємо себе серйозно, і вам не варто.</p>
+      </section>
+
+      <section class="section-block">
+        <h2 data-lang="en">the rules</h2>
+        <h2 data-lang="uk" style="display:none;">правила</h2>
+        <div class="highlight-box">
+          <p data-lang="en"><strong>1. every ingredient must be obtainable.</strong> if you can't find it at a regular grocery store or corner shop, it doesn't belong here.</p>
+          <p data-lang="uk" style="display:none;"><strong>1. кожен інгредієнт має бути доступним.</strong> якщо ви не можете знайти його у звичайному магазині, йому тут не місце.</p>
+          <p data-lang="en"><strong>2. no equipment flexing.</strong> if a recipe requires a stand mixer, a sous vide, or anything that plugs in and costs three figures, it's not happening.</p>
+          <p data-lang="uk" style="display:none;"><strong>2. жодного вихваляння обладнанням.</strong> якщо рецепт вимагає планетарний міксер, су-від або щось, що вмикається в розетку і коштує три цифри — цього не буде.</p>
+          <p data-lang="en"><strong>3. substitutions are not a backup plan.</strong> they're the point. every recipe lists what you can swap. the best version of a dish is the one you can actually make.</p>
+          <p data-lang="uk" style="display:none;"><strong>3. заміни — не запасний план.</strong> вони і є суть. кожен рецепт перераховує, чим можна замінити. найкраща версія страви — та, яку ви дійсно можете приготувати.</p>
+          <p data-lang="en"><strong>4. no life stories before the recipe.</strong> you're here to cook, not to scroll through someone's childhood memories. ingredients first. method second. notes at the end.</p>
+          <p data-lang="uk" style="display:none;"><strong>4. жодних життєвих історій перед рецептом.</strong> ви тут, щоб готувати, а не гортати чиїсь дитячі спогади. спочатку інгредієнти. потім метод. нотатки в кінці.</p>
+          <p data-lang="en"><strong>5. photos are real.</strong> no food styling. no ring lights. just whatever the dish looked like in the actual kitchen, taken with a phone, usually right before eating.</p>
+          <p data-lang="uk" style="display:none;"><strong>5. фото справжні.</strong> жодного фуд-стайлінгу. жодних кільцевих ламп. просто як страва виглядала на справжній кухні, сфотографована на телефон, зазвичай прямо перед їжею.</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 data-lang="en">who this is for</h2>
+        <h2 data-lang="uk" style="display:none;">для кого це</h2>
+        <p data-lang="en">students. people living with roommates or parents. anyone cooking in a kitchen they don't fully control. anyone who has ever stared into a fridge at 7pm and thought "there's nothing here." there is something there. you just need to know what to do with it.</p>
+        <p data-lang="uk" style="display:none;">студенти. люди, які живуть із сусідами або батьками. будь-хто, хто готує на кухні, яку не повністю контролює. будь-хто, хто дивився в холодильник о 19:00 і думав: "тут нічого немає". там щось є. вам просто треба знати, що з цим робити.</p>
+        <p data-lang="en">if that sounds like you, welcome. the recipes are below. the ingredient list is short. you probably already have most of it.</p>
+        <p data-lang="uk" style="display:none;">якщо це схоже на вас — ласкаво просимо. рецепти нижче. список інгредієнтів короткий. більшість із цього у вас, ймовірно, вже є.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = localStorage.getItem('eats-lang') || 'en';
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.style.display = el.dataset.lang === lang ? '' : 'none';
+      });
+      document.getElementById('langToggle').innerHTML = lang === 'en' ? '<span>укр</span>' : '<span>eng</span>';
+      localStorage.setItem('eats-lang', lang);
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      switchLang(currentLang === 'en' ? 'uk' : 'en');
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = theme === 'dark' ? '🌙' : '☀️';
+      const label = theme === 'dark' ? 'light' : 'dark';
+      themeToggle.innerHTML = `<span class="icon">${icon}</span><span>${label}</span>`;
+      localStorage.setItem('eats-theme', theme);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const savedTheme = localStorage.getItem('eats-theme') || 'light';
+    switchLang(currentLang);
+    setTheme(savedTheme);
+  </script>
+</body>
+</html>

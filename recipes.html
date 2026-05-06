@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>recipes — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipes-page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      margin: 16px 0 48px;
+    }
+    .recipe-card {
+      background: var(--cream);
+      border-radius: var(--radius-tile);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      clip-path: polygon(0% 2%, 3% 0%, 97% 0%, 100% 2%, 100% 98%, 96% 100%, 4% 100%, 0% 98%);
+    }
+    .recipe-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+    .recipe-card .card-img {
+      height: 210px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+    }
+    .recipe-card .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 60%, var(--card-img-gradient));
+      pointer-events: none;
+    }
+    .recipe-card .card-body {
+      padding: 18px 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .recipe-card .category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-coral);
+      font-weight: 600;
+    }
+    .recipe-card h3 {
+      font-family: 'Viaoda Libre', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .recipe-card .excerpt {
+      font-family: 'Neucha', cursive;
+      font-size: 0.95rem;
+      color: var(--text-medium);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .recipe-card .meta {
+      display: flex;
+      gap: 14px;
+      font-size: 0.75rem;
+      color: var(--accent-honey);
+      font-weight: 500;
+      padding-top: 8px;
+      border-top: 1px dotted var(--border-soft);
+    }
+    @media (max-width: 768px) {
+      .recipes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode">
+    <span class="icon">☀️</span>
+    <span>dark</span>
+  </button>
+
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+            <li><a href="recipes.html" class="active" data-lang="en">recipes</a><a href="recipes.html" class="active" data-lang="uk" style="display:none;">рецепти</a></li>
+            <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language">
+          <span>укр</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="recipes-page">
+      <section>
+        <span class="shelf-label" data-lang="en">all recipes</span>
+        <span class="shelf-label" data-lang="uk" style="display:none;">всі рецепти</span>
+        <div class="recipes-grid" id="recipesGrid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const recipes = [
+      {
+        titleEn: "Creamy Pasta with Caramelized Onions & Herbs",
+        titleUk: "Вершкова паста з карамелізованою цибулею та травами",
+        image: "onion-pasta.jpeg",
+        page: "onion-pasta.html",
+        excerptEn: "kefir does what heavy cream does, but lighter. caramelized onions take an hour. worth it.",
+        excerptUk: "кефір робить те саме, що й жирні вершки, але легше. карамелізована цибуля займає годину. воно того варте.",
+        categoryEn: "pasta",
+        categoryUk: "паста",
+        time: "25 min + 30–60 min onions"
+      },
+      {
+        titleEn: "Mung Bean Vermicelli Noodle Soup",
+        titleUk: "Суп з фунчозою та машем",
+        image: "bean-noodle-soup.jpeg",
+        page: "bean-noodle-soup.html",
+        excerptEn: "shredded rooster, silken egg strands, caramelized onions, tomato-soy broth. documented from memory.",
+        excerptUk: "рваний півень, шовкові яєчні нитки, карамелізована цибуля, томатно-соєвий бульйон. задокументовано з памʼяті.",
+        categoryEn: "soup",
+        categoryUk: "суп",
+        time: "1 hr"
+      },
+      {
+        titleEn: "Brown Butter Arugula & Dill Gnocchi",
+        titleUk: "Ньокі в коричневому маслі з руколою та кропом",
+        image: "gnocchi.jpeg",
+        page: "gnocchi.html",
+        excerptEn: "no spinach, no cream, no problem. 10% yogurt, brown butter, honey black pepper glaze.",
+        excerptUk: "немає шпинату, немає вершків — без проблем. 10% йогурт, коричневе масло, медово-перцева глазур.",
+        categoryEn: "pasta",
+        categoryUk: "паста",
+        time: "1.5 hrs"
+      },
+      {
+        titleEn: "Garlicky Rice with White Beans, Crispy Egg & Spiced Yogurt",
+        titleUk: "Часниковий рис з білою квасолею, хрустким яйцем і пряним йогуртом",
+        image: "rice-beans.jpeg",
+        page: "rice-beans.html",
+        excerptEn: "a can of beans, a pot of rice, an egg. built in layers. finished with intention.",
+        excerptUk: "банка квасолі, каструля рису, яйце. побудовано шарами. завершено з наміром.",
+        categoryEn: "rice & grains",
+        categoryUk: "рис і крупи",
+        time: "30 min"
+      },
+      {
+        titleEn: "Carrot & Red Lentil Cream Soup with Garlic Butter Naan",
+        titleUk: "Морквяно-сочевичний крем-суп з часниковим нааном",
+        image: "carrot-soup.jpeg",
+        page: "carrot-soup.html",
+        excerptEn: "velvety, sweet from carrots, tangy from kefir. naan is non-negotiable.",
+        excerptUk: "оксамитовий, солодкий від моркви, кисломолочний від кефіру. наан не обговорюється.",
+        categoryEn: "soup",
+        categoryUk: "суп",
+        time: "40 min"
+      },
+      {
+        titleEn: "Mediterranean Tomato & Red Lentil Rice (Mercimekli Pilav)",
+        titleUk: "Середземноморський рис із томатом і сочевицею (Mercimekli Pilav)",
+        image: "meditterean-rice.jpeg",
+        page: "meditterean-rice.html",
+        excerptEn: "hot rice, cool mint yogurt, grated cheese on top. don't stir the yogurt in.",
+        excerptUk: "гарячий рис, холодний м'ятний йогурт, тертий сир зверху. не вмішуйте йогурт.",
+        categoryEn: "rice & grains",
+        categoryUk: "рис і крупи",
+        time: "30 min"
+      },
+      {
+        titleEn: "Rustic Tomato Gemelli with Parmesan & Scallions",
+        titleUk: "Сільські томатні джемеллі з пармезаном і зеленою цибулею",
+        image: "pasta.jpeg",
+        page: "pasta.html",
+        excerptEn: "corkscrew pasta, chunky tomato sauce, cheese melted on top. scallions do the heavy lifting.",
+        excerptUk: "гвинтова паста, шматковий томатний соус, сир розтанув зверху. зелена цибуля робить усе.",
+        categoryEn: "pasta",
+        categoryUk: "паста",
+        time: "20 min"
+      },
+      {
+        titleEn: "Roasted Beetroot & Avocado Plate",
+        titleUk: "Тарілка з печеним буряком і авокадо",
+        image: "beet-bowl.jpeg",
+        page: "beet-bowl.html",
+        excerptEn: "crispy white beans, spiced yogurt, poached egg, chile-honey. adyghe salt if you have it.",
+        excerptUk: "хрустка біла квасоля, пряний йогурт, яйце пашот, медово-чилі. адигейська сіль, якщо є.",
+        categoryEn: "bowls & plates",
+        categoryUk: "боули й тарілки",
+        time: "45 min"
+      }
+    ];
+
+    let currentLang = localStorage.getItem('eats-lang') || 'en';
+
+    function renderRecipes() {
+      const grid = document.getElementById('recipesGrid');
+      if (!grid) return;
+      grid.innerHTML = recipes.map((r) => `
+        <a href="${r.page}" class="recipe-card">
+          <div class="card-img" style="background-image:url('${r.image}');" role="img" aria-label="${currentLang === 'en' ? r.titleEn : r.titleUk}"></div>
+          <div class="card-body">
+            <span class="category">${currentLang === 'en' ? r.categoryEn : r.categoryUk}</span>
+            <h3>${currentLang === 'en' ? r.titleEn : r.titleUk}</h3>
+            <p class="excerpt">${currentLang === 'en' ? r.excerptEn : r.excerptUk}</p>
+            <div class="meta">
+              <span>⏱ ${r.time}</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.style.display = el.dataset.lang === lang ? '' : 'none';
+      });
+      document.getElementById('langToggle').innerHTML = lang === 'en' ? '<span>укр</span>' : '<span>eng</span>';
+      renderRecipes();
+      localStorage.setItem('eats-lang', lang);
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      switchLang(currentLang === 'en' ? 'uk' : 'en');
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = theme === 'dark' ? '🌙' : '☀️';
+      const label = theme === 'dark' ? 'light' : 'dark';
+      themeToggle.innerHTML = `<span class="icon">${icon}</span><span>${label}</span>`;
+      localStorage.setItem('eats-theme', theme);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const savedTheme = localStorage.getItem('eats-theme') || 'light';
+    switchLang(currentLang);
+    setTheme(savedTheme);
+    renderRecipes();
+  </script>
+</body>
+</html>

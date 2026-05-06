@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="recipe-id" content="gnocchi">
+  <title>brown butter arugula & dill gnocchi — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipe-page { max-width: 800px; margin: 0 auto; padding: 24px 0 48px; }
+    .recipe-header { margin-bottom: 32px; }
+    .recipe-header .back-link { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-medium); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; transition: color 0.25s; }
+    .recipe-header .back-link:hover { color: var(--accent-coral); }
+    .recipe-header h1 { font-family: 'Viaoda Libre', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); line-height: 1.2; margin-bottom: 8px; }
+    .recipe-header .meta-line { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.85rem; color: var(--text-light); font-style: italic; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .serving-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--milk); border: 1px solid var(--border-soft); border-radius: 30px; padding: 4px; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; }
+    .serving-toggle button { background: none; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--text-medium); transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+    .serving-toggle button:hover { background: var(--tile-green); color: var(--text-dark); }
+    .serving-toggle .count { font-weight: 600; color: var(--text-dark); min-width: 20px; text-align: center; }
+    .recipe-image { width: 100%; height: 360px; background-size: cover; background-position: center; border-radius: var(--radius-tile); margin-bottom: 32px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block { background: var(--cream); border-radius: var(--radius-tile); padding: 28px 24px; margin-bottom: 28px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block h2 { font-family: 'Viaoda Libre', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-dark); margin-bottom: 16px; }
+    .section-block h3 { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); margin: 14px 0 8px; font-weight: 600; }
+    .section-block ul { list-style: none; padding: 0; }
+    .section-block li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+    .section-block li::before { content: '—'; position: absolute; left: 0; color: var(--border-strong); }
+    .section-block ol { padding-left: 24px; }
+    .section-block ol li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 6px 0; line-height: 1.5; }
+    .section-block ol li::before { content: none; }
+    .section-block p { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); line-height: 1.5; margin: 8px 0; }
+    .info-box { background: var(--milk); border-radius: var(--radius-shelf); padding: 20px 22px; margin: 16px 0; border: 1px dashed var(--border-soft); }
+    .info-box p { font-family: 'Neucha', cursive; font-size: 1rem; color: var(--text-medium); line-height: 1.5; margin: 6px 0; }
+    .info-box strong { color: var(--text-dark); }
+    .ingredient-amount { font-weight: 600; color: var(--text-dark); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-family: 'Neucha', cursive; font-size: 0.95rem; }
+    table th { text-align: left; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); padding: 6px 10px; border-bottom: 1px solid var(--border-soft); }
+    table td { padding: 6px 10px; color: var(--text-medium); border-bottom: 1px dotted var(--border-soft); }
+    table tr:last-child td { border-bottom: none; }
+    @media (max-width: 768px) { .recipe-image { height: 240px; } .section-block { padding: 20px 16px; } .recipe-header .meta-line { gap: 10px; } }
+    @media (max-width: 480px) { .recipe-image { height: 200px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode"><span class="icon">☀️</span><span>dark</span></button>
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+        <nav><ul>
+          <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+          <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+          <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+        </ul></nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language"><span>укр</span></button>
+      </div>
+    </header>
+    <main class="recipe-page">
+      <div class="recipe-header">
+        <a href="index.html" class="back-link" data-lang="en">← back to recipes</a>
+        <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад до рецептів</a>
+        <h1 data-lang="en">Brown Butter Arugula & Dill Gnocchi</h1>
+        <h1 data-lang="uk" style="display:none;">Ньокі в коричневому маслі з руколою та кропом</h1>
+        <div class="meta-line">
+          <span data-lang="en">serves</span><span data-lang="uk" style="display:none;">порцій</span>
+          <div class="serving-toggle">
+            <button id="servingDown" aria-label="decrease servings">−</button>
+            <span class="count" id="servingCount">3</span>
+            <button id="servingUp" aria-label="increase servings">+</button>
+          </div>
+          <span data-lang="en">· 1.5 hrs</span><span data-lang="uk" style="display:none;">· 1,5 год</span>
+        </div>
+      </div>
+      <div class="recipe-image" style="background-image:url('gnocchi.jpeg');" role="img" aria-label="brown butter arugula and dill gnocchi"></div>
+
+      <section class="section-block" id="ingredientsSection"><h2 data-lang="en">Ingredients</h2><h2 data-lang="uk" style="display:none;">Інгредієнти</h2></section>
+
+      <section class="section-block"><h2 data-lang="en">Method</h2><h2 data-lang="uk" style="display:none;">Приготування</h2>
+        <h3 data-lang="en">1. Make the gnocchi dough</h3><h3 data-lang="uk" style="display:none;">1. Зробіть тісто для ньокі</h3>
+        <p data-lang="en">Place whole, unpeeled potatoes in a large pot. Cover with cold water. Salt generously. Bring to a boil. Cook until a fork slides through the largest potato easily, 25–35 minutes. Drain immediately. While still hot, peel away the skin. Press through a ricer onto a clean surface. Spread the riced potato into a thin, even layer. Let cool and steam dry for 10 full minutes. Drizzle beaten egg over the cooled potato. Sprinkle with salt. Add flour half a cup at a time, folding gently. Do not knead. Stop when the dough is soft and slightly tacky. Test a small piece in boiling water — if it holds together and floats, it's ready.</p>
+        <p data-lang="uk" style="display:none;">Покладіть цілу неочищену картоплю у велику каструлю. Залийте холодною водою. Щедро посоліть. Доведіть до кипіння. Варіть, поки виделка не проходитиме легко, 25–35 хвилин. Злийте негайно. Поки гаряча, зніміть шкірку. Пропустіть через прес на чисту поверхню. Розподіліть тонким рівним шаром. Дайте охолонути та висохнути 10 хвилин. Полийте збитим яйцем. Посипте сіллю. Додавайте борошно по пів склянки, обережно складаючи. Не вимішуйте. Зупиніться, коли тісто м'яке та злегка липкувате. Протестуйте шматочок у киплячій воді — якщо тримається разом і спливає, готове.</p>
+        <h3 data-lang="en">2. Shape the gnocchi</h3><h3 data-lang="uk" style="display:none;">2. Сформуйте ньокі</h3>
+        <p data-lang="en">Lightly flour your surface. Divide dough into four pieces. Roll each into a rope about 2 cm thick. Cut into pillows about 2 cm long. Roll each pillow gently over the back of a fork to create ridges. Place on a floured tray in a single layer.</p>
+        <p data-lang="uk" style="display:none;">Злегка присипте поверхню борошном. Розділіть тісто на чотири частини. Розкачайте кожну в джгут 2 см завтовшки. Наріжте на подушечки 2 см завдовжки. Прокотіть кожну по зубцях виделки. Викладіть на присипану борошном тацю в один шар.</p>
+        <h3 data-lang="en">3. Brown the butter and make the sauce</h3><h3 data-lang="uk" style="display:none;">3. Зробіть коричневе масло та соус</h3>
+        <p data-lang="en">Blanch arugula in boiling water for 20–30 seconds. Plunge into ice water. Drain and squeeze completely dry. Chop roughly. Set aside. Place butter in a large skillet over medium heat. Let it melt, foam, crackle, then fall silent. Watch the milk solids turn from gold to amber to deep brown. When it smells nutty and looks like hazelnut skin, add minced garlic — it will sizzle and stop the browning. Immediately add chopped arugula. Stir. Remove from heat. Cool 30–40 seconds. Stir in Greek yogurt. The sauce turns pale green. Add grated cheese. Season with salt, black pepper, and a whisper of nutmeg. Keep warm on lowest heat. Do not simmer or boil.</p>
+        <p data-lang="uk" style="display:none;">Бланшуйте руколу в киплячій воді 20–30 секунд. Занурте в крижану воду. Злийте та повністю відіжміть. Грубо наріжте. Відставте. Покладіть масло у велику сковорідку на середній вогонь. Дайте розтанути, спінитися, затріщати, потім затихнути. Спостерігайте, як молочні частинки переходять від золотистого до бурштинового до глибоко-коричневого. Коли запахне горіхами, додайте подрібнений часник — зашипить і зупинить підрум'янення. Негайно додайте руколу. Перемішайте. Зніміть з вогню. Охолодіть 30–40 секунд. Вмішайте йогурт. Соус стане блідо-зеленим. Додайте сир. Приправте сіллю, перцем і натяком мускатного горіха. Тримайте в теплі на найменшому вогні.</p>
+        <h3 data-lang="en">4. Make the glaze</h3><h3 data-lang="uk" style="display:none;">4. Зробіть глазур</h3>
+        <p data-lang="en">Combine honey, butter, and coarse black pepper in a small saucepan. Warm gently until fluid and glossy. Do not boil. Set aside.</p>
+        <p data-lang="uk" style="display:none;">З'єднайте мед, масло та грубий перець у маленькому сотейнику. Обережно прогрійте до рідкого та блискучого стану. Не кип'ятіть. Відставте.</p>
+        <h3 data-lang="en">5. Cook the gnocchi and assemble</h3><h3 data-lang="uk" style="display:none;">5. Приготуйте ньокі та зберіть</h3>
+        <p data-lang="en">Bring a large pot of salted water to a boil. Drop gnocchi in gently, about 20 at a time. When they float, cook 30 more seconds. Transfer directly into the warm sauce with a slotted spoon. Gently toss until every pillow is coated. Divide among warm bowls. Scatter fresh dill and microgreens over each. Drizzle the honey black pepper glaze in thin lines. Grate extra cheese over the top. Final crack of black pepper. Serve immediately.</p>
+        <p data-lang="uk" style="display:none;">Доведіть до кипіння велику каструлю підсоленої води. Обережно опускайте ньокі, близько 20 за раз. Коли спливуть, варіть ще 30 секунд. Перекладайте шумівкою прямо в теплий соус. Обережно перемішайте. Розподіліть по теплих тарілках. Посипте кропом і мікрозеленню. Полийте медово-перцевою глазур'ю тонкими лініями. Натріть сир зверху. Фінальний дотик перцю. Подавайте негайно.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Short Version</h2><h2 data-lang="uk" style="display:none;">Коротка версія</h2>
+        <ol><li data-lang="en">Boil potatoes whole. Peel hot. Rice. Cool 10 min.</li><li data-lang="uk" style="display:none;">Зваріть картоплю цілою. Очистіть гарячою. Пропустіть через прес. Охолодіть 10 хв.</li><li data-lang="en">Add egg + salt + flour. Fold gently. Roll, cut, fork-ridge.</li><li data-lang="uk" style="display:none;">Додайте яйце + сіль + борошно. Обережно складіть. Розкачайте, наріжте, зробіть борозенки.</li><li data-lang="en">Blanch arugula 20 sec. Squeeze dry. Chop.</li><li data-lang="uk" style="display:none;">Бланшуйте руколу 20 сек. Відіжміть. Наріжте.</li><li data-lang="en">Brown butter until nutty. Add garlic + arugula. Off heat. Cool 30 sec.</li><li data-lang="uk" style="display:none;">Підрум'яньте масло до горіхового. Додайте часник + руколу. Зніміть з вогню. Охолодіть 30 сек.</li><li data-lang="en">Stir in yogurt + cheese + nutmeg. Keep warm.</li><li data-lang="uk" style="display:none;">Вмішайте йогурт + сир + мускатний горіх. Тримайте в теплі.</li><li data-lang="en">Warm honey + butter + pepper for glaze.</li><li data-lang="uk" style="display:none;">Прогрійте мед + масло + перець для глазурі.</li><li data-lang="en">Boil gnocchi until they float + 30 sec. Toss in sauce.</li><li data-lang="uk" style="display:none;">Варіть ньокі до спливання + 30 сек. Перемішайте в соусі.</li><li data-lang="en">Dill + microgreens + glaze + cheese. Go.</li><li data-lang="uk" style="display:none;">Кріп + мікрозелень + глазур + сир. Вперед.</li></ol>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Presentation</h2><h2 data-lang="uk" style="display:none;">Подача</h2>
+        <p data-lang="en">Warm the bowls first. Spoon the gnocchi in a pile rather than spreading them out — they stay warmer. Scatter dill and microgreens with a light hand so the pale green sauce shows through. Drizzle the honey glaze in thin, deliberate lines that cross the gnocchi, the sauce, and the microgreens. Grate cheese from high up so it falls like snow. Serve immediately while the glaze is still glossy and the gnocchi are at their softest.</p>
+        <p data-lang="uk" style="display:none;">Попередньо прогрійте тарілки. Викладіть ньокі гіркою, а не розкладайте — так вони довше залишаються теплими. Посипте кропом і мікрозеленню легким шаром, щоб було видно блідо-зелений соус. Полийте медовою глазур'ю тонкими лініями, що перетинають ньокі, соус і мікрозелень. Натріть сир з висоти. Подавайте негайно.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Substitutes</h2><h2 data-lang="uk" style="display:none;">Заміни</h2>
+        <table><thead><tr><th data-lang="en">Instead of</th><th data-lang="uk" style="display:none;">Замість</th><th data-lang="en">Use</th><th data-lang="uk" style="display:none;">Використайте</th></tr></thead><tbody>
+          <tr><td data-lang="en">Arugula</td><td data-lang="uk" style="display:none;">Руколи</td><td data-lang="en">Spinach, kale (blanched longer), or swiss chard</td><td data-lang="uk" style="display:none;">Шпинат, кейл (бланшувати довше) або мангольд</td></tr>
+          <tr><td data-lang="en">10% Greek yogurt</td><td data-lang="uk" style="display:none;">10% грецького йогурту</td><td data-lang="en">Sour cream, crème fraîche, or kefir (off heat only)</td><td data-lang="uk" style="display:none;">Сметана, крем-фреш або кефір (тільки без нагріву)</td></tr>
+          <tr><td data-lang="en">Homemade gnocchi</td><td data-lang="uk" style="display:none;">Домашніх ньокі</td><td data-lang="en">Store-bought gnocchi (cook 1 min less than package says)</td><td data-lang="uk" style="display:none;">Куплені ньокі (варіть на 1 хв менше, ніж на упаковці)</td></tr>
+          <tr><td data-lang="en">Dill</td><td data-lang="uk" style="display:none;">Кропу</td><td data-lang="en">Fresh parsley, chives, or tarragon</td><td data-lang="uk" style="display:none;">Свіжа петрушка, шніт-цибуля або естрагон</td></tr>
+          <tr><td data-lang="en">Microgreens</td><td data-lang="uk" style="display:none;">Мікрозелені</td><td data-lang="en">Baby arugula, watercress, or torn herbs</td><td data-lang="uk" style="display:none;">Молода рукола, водяний крес або рвана зелень</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Notes</h2><h2 data-lang="uk" style="display:none;">Нотатки</h2>
+        <div class="info-box">
+          <p data-lang="en">This was an improvisation. No spinach, no heavy cream. Arugula instead. 10% yogurt instead. Brown butter for depth. The honey black pepper glaze was invented on the spot. The result is pillowy gnocchi in a nutty, tangy, peppery sauce, crowned with fresh greens and laced with sweet heat. Don't rush the potato drying step — wet potatoes make gummy gnocchi. Ten minutes spread thin on the counter makes all the difference. The yogurt must be added off heat and never boiled — it splits instantly.</p>
+          <p data-lang="uk" style="display:none;">Це була імпровізація. Без шпинату, без жирних вершків. Рукола замість. 10% йогурт замість. Коричневе масло для глибини. Медово-перцева глазур винайдена на місці. Результат — м'які ньокі в горіховому, кисломолочному, перцевому соусі, увінчані свіжою зеленню та пронизані солодким теплом. Не поспішайте з висушуванням картоплі — волога картопля робить гумові ньокі. Десять хвилин тонким шаром на столі змінюють усе. Йогурт потрібно додавати поза вогнем і ніколи не кип'ятити — він миттєво розшаровується.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="recipe-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta name="recipe-id" content="bean-noodle-soup">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mung bean vermicelli noodle soup — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipe-page { max-width: 800px; margin: 0 auto; padding: 24px 0 48px; }
+    .recipe-header { margin-bottom: 32px; }
+    .recipe-header .back-link { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-medium); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; transition: color 0.25s; }
+    .recipe-header .back-link:hover { color: var(--accent-coral); }
+    .recipe-header h1 { font-family: 'Viaoda Libre', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); line-height: 1.2; margin-bottom: 8px; }
+    .recipe-header .meta-line { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.85rem; color: var(--text-light); font-style: italic; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .recipe-image { width: 100%; height: 360px; background-size: cover; background-position: center; border-radius: var(--radius-tile); margin-bottom: 32px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .serving-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--milk); border: 1px solid var(--border-soft); border-radius: 30px; padding: 4px; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; }
+    .serving-toggle button { background: none; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--text-medium); transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+    .serving-toggle button:hover { background: var(--tile-green); color: var(--text-dark); }
+    .serving-toggle .count { font-weight: 600; color: var(--text-dark); min-width: 20px; text-align: center; }
+    .section-block { background: var(--cream); border-radius: var(--radius-tile); padding: 28px 24px; margin-bottom: 28px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block h2 { font-family: 'Viaoda Libre', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-dark); margin-bottom: 16px; }
+    .section-block h3 { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); margin: 14px 0 8px; font-weight: 600; }
+    .section-block ul { list-style: none; padding: 0; }
+    .section-block li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+    .section-block li::before { content: '—'; position: absolute; left: 0; color: var(--border-strong); }
+    .section-block ol { padding-left: 24px; }
+    .section-block ol li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 6px 0; line-height: 1.5; }
+    .section-block ol li::before { content: none; }
+    .section-block p { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); line-height: 1.5; margin: 8px 0; }
+    .info-box { background: var(--milk); border-radius: var(--radius-shelf); padding: 20px 22px; margin: 16px 0; border: 1px dashed var(--border-soft); }
+    .info-box p { font-family: 'Neucha', cursive; font-size: 1rem; color: var(--text-medium); line-height: 1.5; margin: 6px 0; }
+    .info-box strong { color: var(--text-dark); }
+    .ingredient-amount { font-weight: 600; color: var(--text-dark); }
+    @media (max-width: 768px) { .recipe-image { height: 240px; } .section-block { padding: 20px 16px; } }
+    @media (max-width: 480px) { .recipe-image { height: 200px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode"><span class="icon">☀️</span><span>dark</span></button>
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+        <nav><ul>
+          <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+          <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+          <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+        </ul></nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language"><span>укр</span></button>
+      </div>
+    </header>
+    <main class="recipe-page">
+      <div class="recipe-header">
+        <a href="index.html" class="back-link" data-lang="en">← back to recipes</a>
+        <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад до рецептів</a>
+        <h1 data-lang="en">Mung Bean Vermicelli Noodle Soup with Shredded Rooster, Caramelized Onions, Tomato-Soy Broth, and Silken Egg</h1>
+        <h1 data-lang="uk" style="display:none;">Суп з фунчозою, рваним півнем, карамелізованою цибулею, томатно-соєвим бульйоном і шовковим яйцем</h1>
+        <div class="meta-line">
+          <span data-lang="en">serves</span><span data-lang="uk" style="display:none;">порцій</span>
+          <div class="serving-toggle">
+            <button id="servingDown" aria-label="decrease servings">−</button>
+            <span class="count" id="servingCount">1</span>
+            <button id="servingUp" aria-label="increase servings">+</button>
+          </div>
+          <span data-lang="en">· 1 hr</span><span data-lang="uk" style="display:none;">· 1 год</span>
+        </div>
+      </div>
+      <div class="recipe-image" style="background-image:url('bean-noodle-soup.jpeg');" role="img" aria-label="mung bean vermicelli noodle soup"></div>
+
+      <section class="section-block" id="ingredientsSection"><h2 data-lang="en">Ingredients</h2><h2 data-lang="uk" style="display:none;">Інгредієнти</h2></section>
+
+      <section class="section-block"><h2 data-lang="en">Method</h2><h2 data-lang="uk" style="display:none;">Приготування</h2>
+        <h3 data-lang="en">1. Caramelize the onion</h3><h3 data-lang="uk" style="display:none;">1. Карамелізуйте цибулю</h3>
+        <p data-lang="en">Slice the onion pole-to-pole. Melt a generous knob of butter in a pan over medium heat. Add onion and a pinch of salt. Cook slowly, stirring every few minutes, for one hour. Start at medium, drop to low. Deglaze with water when brown bits build. You want deep mahogany, jammy, dramatically reduced. Push to one side of the pan.</p>
+        <p data-lang="uk" style="display:none;">Наріжте цибулю півкільцями. Розтопіть щедрий шматок масла в сковорідці на середньому вогні. Додайте цибулю та дрібку солі. Готуйте повільно, помішуючи кожні кілька хвилин, одну годину. Почніть із середнього, зменшіть до малого. Деглазуйте водою, коли накопичуються коричневі шматочки. Ви хочете глибокий темно-коричневий, джемоподібний, значно зменшений об'єм. Посуньте вбік.</p>
+        <h3 data-lang="en">2. Prepare the noodles</h3><h3 data-lang="uk" style="display:none;">2. Підготуйте локшину</h3>
+        <p data-lang="en">Boil water. Dissolve a chicken broth cube in it. Remove from heat. Add the mung bean vermicelli. Let sit 2–3 minutes until tender with bite and translucent. Drain. Toss with a knob of butter while warm so they don't clump.</p>
+        <p data-lang="uk" style="display:none;">Закип'ятіть воду. Розчиніть курячий бульйонний кубик. Зніміть з вогню. Додайте фунчозу. Залиште на 2–3 хвилини до м'якості з легким хрускотом і прозорості. Злийте. Перемішайте зі шматочком масла, поки тепла.</p>
+        <h3 data-lang="en">3. Build the broth</h3><h3 data-lang="uk" style="display:none;">3. Побудуйте бульйон</h3>
+        <p data-lang="en">In the same pan, melt more butter in the empty space. Add extra diced onion if you have it. Cook until soft. Add minced garlic, cook until fragrant. Add chopped sun-dried tomatoes and tomato paste. Cook, stirring, until darkened. Add cumin, coriander, smoked paprika, black pepper, bay leaf. Cook 60 seconds until they bloom. Add a ladle of broth (cube dissolved in water). Scrape the pan bottom. Add a splash of soy sauce. Let reduce slightly.</p>
+        <p data-lang="uk" style="display:none;">У тій самій сковорідці розтопіть ще масла. Додайте додаткову нарізану цибулю, якщо є. Готуйте до м'якості. Додайте подрібнений часник, готуйте до аромату. Додайте нарізані в'ялені помідори та томатну пасту. Готуйте, помішуючи, до потемніння. Додайте кумин, коріандр, копчену паприку, чорний перець, лавровий лист. Готуйте 60 секунд. Додайте ополоник бульйону. Пошкребіть дно. Додайте краплю соєвого соусу. Дайте трохи випаруватися.</p>
+        <h3 data-lang="en">4. Add the rooster</h3><h3 data-lang="uk" style="display:none;">4. Додайте півня</h3>
+        <p data-lang="en">Shred the already-stewed meat using two forks, pulling against the grain. Add to the pan. Stir to coat. Add more broth to reach your desired soup volume. Simmer gently.</p>
+        <p data-lang="uk" style="display:none;">Розберіть вже тушковане м'ясо двома виделками, тягнучи проти волокон. Додайте в сковорідку. Перемішайте. Додайте більше бульйону до бажаного об'єму супу. Обережно кип'ятіть.</p>
+        <h3 data-lang="en">5. The egg</h3><h3 data-lang="uk" style="display:none;">5. Яйце</h3>
+        <p data-lang="en">Remove pan from heat for 30 seconds. Broth must be hot, not boiling. Beat one egg thoroughly until uniform—no streaks. Pour in a thin, steady stream while stirring gently. The egg cooks instantly into silken strands. Return to lowest heat for one minute. Do not boil.</p>
+        <p data-lang="uk" style="display:none;">Зніміть з вогню на 30 секунд. Бульйон має бути гарячим, не кипіти. Збийте яйце до однорідності. Влийте тонкою цівкою, обережно помішуючи. Яйце миттєво приготується шовковими нитками. Поверніть на найменший вогонь на одну хвилину. Не кип'ятіть.</p>
+        <h3 data-lang="en">6. Assemble</h3><h3 data-lang="uk" style="display:none;">6. Зберіть</h3>
+        <p data-lang="en">Place buttered vermicelli in a deep bowl. Ladle hot broth with shredded rooster and egg strands over the noodles. The caramelized onions are already in the broth. Chop marinated tomatoes and serve on a separate plate. Chopsticks across the bowl. Spoon for the broth.</p>
+        <p data-lang="uk" style="display:none;">Покладіть змащену маслом фунчозу в глибоку миску. Налийте гарячий бульйон із рваним півнем і яєчними нитками поверх. Карамелізована цибуля вже в бульйоні. Наріжте мариновані помідори та подайте окремо. Палички впоперек миски. Ложка для бульйону.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Short Version</h2><h2 data-lang="uk" style="display:none;">Коротка версія</h2>
+        <ol><li data-lang="en">Caramelize onions in butter: 1 hr.</li><li data-lang="uk" style="display:none;">Карамелізуйте цибулю в маслі: 1 год.</li><li data-lang="en">Soak vermicelli in broth-water, drain, butter.</li><li data-lang="uk" style="display:none;">Замочіть фунчозу в бульйонній воді, злийте, змастіть маслом.</li><li data-lang="en">Sauté onion, garlic, sun-dried tomatoes, tomato paste, spices. Deglaze with broth. Add soy sauce.</li><li data-lang="uk" style="display:none;">Обсмажте цибулю, часник, в'ялені помідори, томатну пасту, спеції. Деглазуйте бульйоном. Додайте соєвий соус.</li><li data-lang="en">Add shredded rooster. Add more broth. Simmer.</li><li data-lang="uk" style="display:none;">Додайте рваного півня. Додайте бульйон. Кип'ятіть.</li><li data-lang="en">Stream beaten egg into hot (not boiling) broth while stirring. 1 min on lowest heat.</li><li data-lang="uk" style="display:none;">Влийте збите яйце в гарячий (не киплячий) бульйон, помішуючи. 1 хв на найменшому вогні.</li><li data-lang="en">Noodles in bowl, broth over, marinated tomatoes on the side.</li><li data-lang="uk" style="display:none;">Локшина в мисці, бульйон зверху, мариновані помідори окремо.</li></ol>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Presentation</h2><h2 data-lang="uk" style="display:none;">Подача</h2>
+        <p data-lang="en">Deep bowl. Noodles visible beneath the broth. Egg strands should be visible, silken and pale against the dark broth. Marinated tomatoes on a separate small plate—this matters. Chopsticks resting across the top. Spoon placed beside the bowl for the broth at the end.</p>
+        <p data-lang="uk" style="display:none;">Глибока миска. Локшина видна під бульйоном. Яєчні нитки мають бути помітні, шовкові та бліді на темному бульйоні. Мариновані помідори на окремій маленькій тарілці — це важливо. Палички впоперек миски. Ложка поруч для бульйону в кінці.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Substitutes</h2><h2 data-lang="uk" style="display:none;">Заміни</h2>
+        <div class="info-box">
+          <p data-lang="en"><strong>Mung bean vermicelli:</strong> rice vermicelli, glass noodles, or thin rice sticks.</p>
+          <p data-lang="uk" style="display:none;"><strong>Фунчоза:</strong> рисова вермішель, скляна локшина або тонкі рисові палички.</p>
+          <p data-lang="en"><strong>Rooster:</strong> any stewed dark-meat chicken. Poached chicken breast in a pinch. Pork works. Tofu for vegetarian.</p>
+          <p data-lang="uk" style="display:none;"><strong>Півень:</strong> будь-яке тушковане темне куряче м'ясо. Варена куряча грудка на крайній випадок. Свинина працює. Тофу для вегетаріанської версії.</p>
+          <p data-lang="en"><strong>Sun-dried tomatoes:</strong> double the tomato paste. Or a spoon of tomato jam.</p>
+          <p data-lang="uk" style="display:none;"><strong>В'ялені помідори:</strong> подвійте томатну пасту. Або ложка томатного джему.</p>
+          <p data-lang="en"><strong>Spices:</strong> the cumin-coriander-paprika trio is the backbone. Swap proportions as you like. Five-spice takes it in a different direction.</p>
+          <p data-lang="uk" style="display:none;"><strong>Спеції:</strong> тріо кумин-коріандр-паприка — основа. Змінюйте пропорції за смаком. П'ять спецій ведуть в іншому напрямку.</p>
+        </div>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Notes</h2><h2 data-lang="uk" style="display:none;">Нотатки</h2>
+        <div class="info-box">
+          <p data-lang="en">The caramelized onions take an hour. This is the foundation of the broth's sweetness and depth. Do not rush them. The egg technique works every time if the broth is hot but not boiling—if it boils, you get scrambled egg, not silken strands. Marinated tomatoes on the side exist for the person who doesn't want them in their bowl. This is a documented version of a dish you already made. Quantities are whatever felt right.</p>
+          <p data-lang="uk" style="display:none;">Карамелізована цибуля займає годину. Це основа солодкості та глибини бульйону. Не поспішайте. Яєчна техніка працює щоразу, якщо бульйон гарячий, але не кипить — якщо закипить, отримаєте яєчню, а не шовкові нитки. Мариновані помідори окремо існують для людини, яка не хоче їх у своїй мисці. Це задокументована версія страви, яку ви вже готували. Кількості — скільки здавалося правильним.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+<script src="recipe-engine.js"></script>
+</body>
+</html>

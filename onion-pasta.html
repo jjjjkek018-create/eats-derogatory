@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta name="recipe-id" content="onion-pasta">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>creamy pasta with caramelized onions & herbs — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipe-page { max-width: 800px; margin: 0 auto; padding: 24px 0 48px; }
+    .recipe-header { margin-bottom: 32px; }
+    .recipe-header .back-link { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-medium); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; transition: color 0.25s; }
+    .recipe-header .back-link:hover { color: var(--accent-coral); }
+    .recipe-header h1 { font-family: 'Viaoda Libre', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); line-height: 1.2; margin-bottom: 8px; }
+    .recipe-header .meta-line { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.85rem; color: var(--text-light); font-style: italic; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .recipe-image { width: 100%; height: 360px; background-size: cover; background-position: center; border-radius: var(--radius-tile); margin-bottom: 32px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .serving-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--milk); border: 1px solid var(--border-soft); border-radius: 30px; padding: 4px; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; }
+    .serving-toggle button { background: none; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--text-medium); transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+    .serving-toggle button:hover { background: var(--tile-green); color: var(--text-dark); }
+    .serving-toggle .count { font-weight: 600; color: var(--text-dark); min-width: 20px; text-align: center; }
+    .section-block { background: var(--cream); border-radius: var(--radius-tile); padding: 28px 24px; margin-bottom: 28px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block h2 { font-family: 'Viaoda Libre', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-dark); margin-bottom: 16px; }
+    .section-block h3 { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); margin: 14px 0 8px; font-weight: 600; }
+    .section-block ul { list-style: none; padding: 0; }
+    .section-block li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+    .section-block li::before { content: '—'; position: absolute; left: 0; color: var(--border-strong); }
+    .section-block ol { padding-left: 24px; }
+    .section-block ol li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 6px 0; line-height: 1.5; }
+    .section-block ol li::before { content: none; }
+    .section-block p { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); line-height: 1.5; margin: 8px 0; }
+    .info-box { background: var(--milk); border-radius: var(--radius-shelf); padding: 20px 22px; margin: 16px 0; border: 1px dashed var(--border-soft); }
+    .info-box p { font-family: 'Neucha', cursive; font-size: 1rem; color: var(--text-medium); line-height: 1.5; margin: 6px 0; }
+    .info-box strong { color: var(--text-dark); }
+    .ingredient-amount { font-weight: 600; color: var(--text-dark); }
+    @media (max-width: 768px) { .recipe-image { height: 240px; } .section-block { padding: 20px 16px; } }
+    @media (max-width: 480px) { .recipe-image { height: 200px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode"><span class="icon">☀️</span><span>dark</span></button>
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+        <nav><ul>
+          <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+          <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+          <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+        </ul></nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language"><span>укр</span></button>
+      </div>
+    </header>
+    <main class="recipe-page">
+      <div class="recipe-header">
+        <a href="index.html" class="back-link" data-lang="en">← back to recipes</a>
+        <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад до рецептів</a>
+        <h1 data-lang="en">Creamy Pasta with Caramelized Onions & Herbs</h1>
+        <h1 data-lang="uk" style="display:none;">Вершкова паста з карамелізованою цибулею та травами</h1>
+        <div class="meta-line">
+          <span data-lang="en">serves</span><span data-lang="uk" style="display:none;">порцій</span>
+          <div class="serving-toggle">
+            <button id="servingDown" aria-label="decrease servings">−</button>
+            <span class="count" id="servingCount">2</span>
+            <button id="servingUp" aria-label="increase servings">+</button>
+          </div>
+          <span data-lang="en">· 25 min + 30–60 min onions</span><span data-lang="uk" style="display:none;">· 25 хв + 30–60 хв цибуля</span>
+        </div>
+      </div>
+      <div class="recipe-image" style="background-image:url('onion-pasta.jpeg');" role="img" aria-label="creamy pasta with caramelized onions"></div>
+
+      <section class="section-block" id="ingredientsSection"><h2 data-lang="en">Ingredients</h2><h2 data-lang="uk" style="display:none;">Інгредієнти</h2></section>
+
+      <section class="section-block"><h2 data-lang="en">Method</h2><h2 data-lang="uk" style="display:none;">Приготування</h2>
+        <h3 data-lang="en">1. Caramelize the onions (30–60 min)</h3><h3 data-lang="uk" style="display:none;">1. Карамелізуйте цибулю (30–60 хв)</h3>
+        <p data-lang="en">Slice onions thinly pole-to-pole. Melt butter in a heavy skillet over medium heat. Add onions and a pinch of salt. Stir to coat. Cook slowly, stirring occasionally, until deep mahogany, jammy, and sweet. Deglaze with a splash of water if brown bits threaten to burn. Set aside.</p>
+        <p data-lang="uk" style="display:none;">Наріжте цибулю тонко півкільцями. Розтопіть масло у важкій сковорідці на середньому вогні. Додайте цибулю та дрібку солі. Перемішайте. Готуйте повільно, іноді помішуючи, до темно-коричневого, джемоподібного, солодкого стану. Деглазуйте краплею води, якщо шматочки починають пригорати. Відставте.</p>
+        <h3 data-lang="en">2. Cook the pasta</h3><h3 data-lang="uk" style="display:none;">2. Зваріть пасту</h3>
+        <p data-lang="en">Bring a large pot of generously salted water to a boil. Cook pasta until al dente. Reserve 1½ cups pasta water before draining. Drain but do not rinse.</p>
+        <p data-lang="uk" style="display:none;">Доведіть до кипіння велику каструлю щедро підсоленої води. Зваріть пасту до аль денте. Збережіть 1½ склянки води перед зливанням. Злийте, але не промивайте.</p>
+        <h3 data-lang="en">3. Make the kefir sauce (off heat)</h3><h3 data-lang="uk" style="display:none;">3. Зробіть кефірний соус (без нагрівання)</h3>
+        <p data-lang="en">In a large bowl or the pasta pot (off the stove), whisk together kefir, minced garlic, lemon zest, grated cheese, and a generous pinch of salt and pepper. The mixture will be thick. This is correct.</p>
+        <p data-lang="uk" style="display:none;">У великій мисці або каструлі для пасти (знятій з плити) збийте кефір, подрібнений часник, лимонну цедру, тертий сир, щедру дрібку солі та перцю. Суміш буде густою. Так і має бути.</p>
+        <h3 data-lang="en">4. Emulsify</h3><h3 data-lang="uk" style="display:none;">4. Емульгуйте</h3>
+        <p data-lang="en">Add hot drained pasta to the kefir mixture. Add ½ cup hot pasta water and the cold butter cubes. Toss vigorously. The heat melts the butter and thins the kefir into a silky sauce. Add more pasta water a tablespoon at a time until loose, glossy, and luxurious.</p>
+        <p data-lang="uk" style="display:none;">Додайте гарячу злиту пасту до кефірної суміші. Додайте ½ склянки гарячої води з-під пасти та холодні кубики масла. Енергійно перемішайте. Тепло розтопить масло та розрідить кефір у шовковистий соус. Додавайте більше води по столовій ложці, поки не стане рідким, блискучим і розкішним.</p>
+        <h3 data-lang="en">5. Bring together</h3><h3 data-lang="uk" style="display:none;">5. З'єднайте</h3>
+        <p data-lang="en">Gently fold in the caramelized onions, reserving a few for topping. Taste. Adjust with salt, pepper, and a squeeze of lemon juice for brightness.</p>
+        <p data-lang="uk" style="display:none;">Обережно вмішайте карамелізовану цибулю, залишивши трохи для верху. Скуштуйте. Відкоригуйте сіллю, перцем і краплею лимонного соку для яскравості.</p>
+        <h3 data-lang="en">6. Serve</h3><h3 data-lang="uk" style="display:none;">6. Подавайте</h3>
+        <p data-lang="en">Twirl pasta into warm bowls. Top with reserved onions, fresh herbs, a generous grate of cheese, black pepper, and a final squeeze of lemon.</p>
+        <p data-lang="uk" style="display:none;">Накрутіть пасту в теплі тарілки. Зверху викладіть залишену цибулю, свіжу зелень, щедро натріть сир, додайте чорний перець і фінальний вичавлений лимон.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Short Version</h2><h2 data-lang="uk" style="display:none;">Коротка версія</h2>
+        <ol><li data-lang="en">Caramelize onions in butter: 30–60 min.</li><li data-lang="uk" style="display:none;">Карамелізуйте цибулю в маслі: 30–60 хв.</li><li data-lang="en">Cook pasta. Reserve 1½ cups pasta water.</li><li data-lang="uk" style="display:none;">Зваріть пасту. Збережіть 1½ склянки води.</li><li data-lang="en">Whisk kefir + garlic + lemon zest + cheese + salt + pepper.</li><li data-lang="uk" style="display:none;">Збийте кефір + часник + лимонну цедру + сир + сіль + перець.</li><li data-lang="en">Add hot pasta + hot pasta water + cold butter. Toss vigorously.</li><li data-lang="uk" style="display:none;">Додайте гарячу пасту + гарячу воду + холодне масло. Енергійно перемішайте.</li><li data-lang="en">Fold in caramelized onions. Top with herbs, cheese, lemon, pepper.</li><li data-lang="uk" style="display:none;">Вмішайте карамелізовану цибулю. Зверху зелень, сир, лимон, перець.</li></ol>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Presentation</h2><h2 data-lang="uk" style="display:none;">Подача</h2>
+        <p data-lang="en">Twirl the pasta into a nest in warm bowls. Pile reserved caramelized onions on top so they're visible. Scatter fresh herbs over the peak. Grate cheese generously so it begins to melt on contact. Lemon wedge on the side of the plate. Crack black pepper last, over everything.</p>
+        <p data-lang="uk" style="display:none;">Накрутіть пасту в гніздо в теплих тарілках. Викладіть залишену карамелізовану цибулю зверху, щоб було видно. Посипте свіжою зеленню. Щедро натріть сир, щоб він почав танути від контакту. Скибка лимона збоку тарілки. Чорний перець наостанок, поверх усього.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Substitutes</h2><h2 data-lang="uk" style="display:none;">Заміни</h2>
+        <div class="info-box">
+          <p data-lang="en"><strong>Kefir:</strong> Greek yogurt thinned with a little milk, sour cream, or buttermilk. Heavy cream works but loses the tang.</p>
+          <p data-lang="uk" style="display:none;"><strong>Кефір:</strong> грецький йогурт, розведений молоком, сметана або пахта. Жирні вершки працюють, але втрачається кислинка.</p>
+          <p data-lang="en"><strong>Pasta shape:</strong> any long pasta works. Bucatini, tagliatelle, fettuccine. Short pasta in a pinch but the sauce clings differently.</p>
+          <p data-lang="uk" style="display:none;"><strong>Форма пасти:</strong> будь-яка довга паста працює. Букатіні, тальятелле, фетучіні. Коротка паста на крайній випадок, але соус тримається інакше.</p>
+          <p data-lang="en"><strong>Cheese:</strong> Parmesan, Pecorino, Grana Padano, or any hard aged cheese. Even a sharp cheddar in a pinch.</p>
+          <p data-lang="uk" style="display:none;"><strong>Сир:</strong> пармезан, пекоріно, грана падано або будь-який твердий витриманий сир. Навіть гострий чедер на крайній випадок.</p>
+          <p data-lang="en"><strong>Herbs:</strong> parsley, chives, dill, spring onion greens, or a mix. Whatever is fresh.</p>
+          <p data-lang="uk" style="display:none;"><strong>Зелень:</strong> петрушка, шніт-цибуля, кріп, зелена цибуля або мікс. Що є свіжого.</p>
+          <p data-lang="en"><strong>Add-ins:</strong> sautéed mushrooms, crispy chicken or pork bits, chopped pickled tomatoes, leftover roasted vegetables, chili flakes.</p>
+          <p data-lang="uk" style="display:none;"><strong>Додатки:</strong> обсмажені гриби, хрусткі шматочки курки або свинини, нарізані мариновані помідори, залишки запечених овочів, пластівці чилі.</p>
+        </div>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Notes</h2><h2 data-lang="uk" style="display:none;">Нотатки</h2>
+        <div class="info-box">
+          <p data-lang="en">The kefir goes in off heat. If you heat kefir directly it will separate. The hot pasta and pasta water warm it gently into a sauce. Cold butter emulsifies into the hot liquid—this is the same principle as finishing a pan sauce. Best eaten immediately. Leftovers reheat gently with a splash of water; do not boil. The sauce is at its silkiest right after tossing.</p>
+          <p data-lang="uk" style="display:none;">Кефір додається без нагрівання. Якщо нагріти кефір прямо, він розшарується. Гаряча паста та вода з-під пасти обережно прогрівають його в соус. Холодне масло емульгується в гарячу рідину — це той самий принцип, що й фінішування соусу на сковорідці. Найкраще їсти одразу. Залишки розігрівайте обережно з краплею води; не кип'ятіть. Соус найбільш шовковистий одразу після перемішування.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+<script src="recipe-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .carousel-section {
+      margin: 48px 0 36px;
+    }
+    .carousel-wrapper {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+      padding-bottom: 10px;
+    }
+    .carousel-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+    .carousel-wrapper:active {
+      cursor: grabbing;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      padding: 8px 4px 16px;
+      width: max-content;
+    }
+    .carousel-item {
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+      width: 240px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.25s ease;
+    }
+    .carousel-item:hover {
+      transform: translateY(-4px);
+    }
+    .carousel-item .carousel-img {
+      width: 240px;
+      height: 240px;
+      border-radius: 20px 8px 20px 8px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      border: 2px solid var(--border-soft);
+      transition: border-color 0.25s;
+    }
+    .carousel-item:hover .carousel-img {
+      border-color: var(--accent-coral);
+    }
+    .carousel-item .carousel-name {
+      font-family: 'Montserrat Alternates', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-align: center;
+      color: var(--text-dark);
+      max-width: 220px;
+      line-height: 1.3;
+    }
+    .carousel-hint {
+      text-align: right;
+      font-size: 0.7rem;
+      color: var(--text-medium);
+      opacity: 0.6;
+      margin-top: 4px;
+      font-family: 'Montserrat Alternates', sans-serif;
+      padding-right: 8px;
+    }
+    @media (max-width: 768px) {
+      .carousel-item {
+        width: 200px;
+      }
+      .carousel-item .carousel-img {
+        width: 200px;
+        height: 200px;
+      }
+    }
+    @media (max-width: 480px) {
+      .carousel-item {
+        width: 160px;
+      }
+      .carousel-item .carousel-img {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode">
+    <span class="icon">☀️</span>
+    <span>dark</span>
+  </button>
+
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider">
+          <span class="line"></span>
+          <span class="dot"></span>
+          <span class="line"></span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html" class="active" data-lang="en">home</a><a href="index.html" class="active" data-lang="uk" style="display:none;">головна</a></li>
+            <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+            <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language">
+          <span>укр</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-tile">
+        <span class="shelf-label" data-lang="en">the pitch</span>
+        <span class="shelf-label" data-lang="uk" style="display:none;">суть</span>
+        <h2 data-lang="en">recipes that don't require a supermarket pilgrimage</h2>
+        <h2 data-lang="uk" style="display:none;">рецепти, для яких не треба об'їжджати пів міста</h2>
+        <p data-lang="en">every ingredient here is something you probably already have or can grab at the corner store. no obscure seeds, no $14 specialty oils, no equipment that only exists in professional kitchens. just real food that works on a tuesday night when your brain is at 3% and your fridge looks sad.</p>
+        <p data-lang="uk" style="display:none;">кожен інгредієнт — це те, що вже є у твоїй шафі, або продається в найближчому магазині. жодного насіння з іншої планети, жодних олій за ціною крила літака, жодного обладнання, яке існує тільки в ресторанах. просто нормальна їжа, яка працює у вівторок ввечері, коли мозок на 3%, а холодильник викликає депресію.</p>
+      </section>
+
+      <section class="carousel-section">
+  <span class="shelf-label" data-lang="en">scroll for recipes</span>
+  <span class="shelf-label" data-lang="uk" style="display:none;">гортай рецепти</span>
+  <div class="carousel-wrapper" id="carouselWrapper">
+    <div class="carousel-track" id="carouselTrack"></div>
+  </div>
+  <p class="carousel-hint" data-lang="en">← scroll sideways →</p>
+  <p class="carousel-hint" data-lang="uk" style="display:none;">← гортай вбік →</p>
+</section>
+
+      <section class="newsletter-tile">
+        <h3 data-lang="en">occasional emails. no spam. probably.</h3>
+        <h3 data-lang="uk" style="display:none;">листи іноді. без спаму. мабуть.</h3>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('thx. maybe.')">
+          <input type="email" placeholder="your@email.com" aria-label="email for newsletter">
+          <button type="submit" data-lang="en">subscribe</button>
+          <button type="submit" data-lang="uk" style="display:none;">підписатися</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const recipes = [
+  {
+    titleEn: "Creamy Pasta with Caramelized Onions & Herbs",
+    titleUk: "Вершкова паста з карамелізованою цибулею та травами",
+    image: "onion-pasta.jpeg",
+    page: "onion-pasta.html"
+  },
+  {
+    titleEn: "Mung Bean Vermicelli Noodle Soup",
+    titleUk: "Суп з фунчозою та машем",
+    image: "bean-noodle-soup.jpeg",
+    page: "bean-noodle-soup.html"
+  },
+  {
+    titleEn: "Brown Butter Arugula & Dill Gnocchi",
+    titleUk: "Ньокі в коричневому маслі з руколою та кропом",
+    image: "gnocchi.jpeg",
+    page: "gnocchi.html"
+  },
+  {
+    titleEn: "Garlicky Rice with White Beans, Crispy Egg & Spiced Yogurt",
+    titleUk: "Часниковий рис з білою квасолею, хрустким яйцем і пряним йогуртом",
+    image: "rice-beans.jpeg",
+    page: "rice-beans.html"
+  },
+  {
+    titleEn: "Carrot & Red Lentil Cream Soup with Garlic Butter Naan",
+    titleUk: "Морквяно-сочевичний крем-суп з часниковим нааном",
+    image: "carrot-soup.jpeg",
+    page: "carrot-soup.html"
+  },
+  {
+    titleEn: "Mediterranean Tomato & Red Lentil Rice",
+    titleUk: "Середземноморський рис із томатом і сочевицею",
+    image: "meditterean-rice.jpeg",
+    page: "meditterean-rice.html"
+  },
+  {
+    titleEn: "Rustic Tomato Gemelli with Parmesan & Scallions",
+    titleUk: "Сільські томатні джемеллі з пармезаном і зеленою цибулею",
+    image: "pasta.jpeg",
+    page: "pasta.html"
+  },
+  {
+    titleEn: "Roasted Beetroot & Avocado Plate",
+    titleUk: "Тарілка з печеним буряком і авокадо",
+    image: "beet-bowl.jpeg",
+    page: "beet-bowl.html"
+  }
+];
+
+function renderCarousel() {
+  const track = document.getElementById('carouselTrack');
+  if (!track) return;
+  track.innerHTML = recipes.map((r) => `
+    <a href="${r.page}" class="carousel-item">
+      <div class="carousel-img" style="background-image:url('${r.image}');" role="img" aria-label="${currentLang === 'en' ? r.titleEn : r.titleUk}"></div>
+      <span class="carousel-name">${currentLang === 'en' ? r.titleEn : r.titleUk}</span>
+    </a>
+  `).join('');
+}
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.style.display = el.dataset.lang === lang ? '' : 'none';
+      });
+      document.getElementById('langToggle').innerHTML = lang === 'en' ? '<span>укр</span>' : '<span>eng</span>';
+      renderCarousel();
+      localStorage.setItem('eats-lang', lang);
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      switchLang(currentLang === 'en' ? 'uk' : 'en');
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = theme === 'dark' ? '🌙' : '☀️';
+      const label = theme === 'dark' ? 'light' : 'dark';
+      themeToggle.innerHTML = `<span class="icon">${icon}</span><span>${label}</span>`;
+      localStorage.setItem('eats-theme', theme);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const savedLang = localStorage.getItem('eats-lang') || 'en';
+    const savedTheme = localStorage.getItem('eats-theme') || 'light';
+    switchLang(savedLang);
+    setTheme(savedTheme);
+    renderCarousel();
+
+    const wrapper = document.getElementById('carouselWrapper');
+    let isDown = false;
+    let startX;
+    let scrollLeftPos;
+
+    wrapper.addEventListener('mousedown', (e) => {
+      isDown = true;
+      wrapper.style.cursor = 'grabbing';
+      startX = e.pageX - wrapper.offsetLeft;
+      scrollLeftPos = wrapper.scrollLeft;
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      isDown = false;
+      wrapper.style.cursor = 'grab';
+    });
+
+    wrapper.addEventListener('mouseup', () => {
+      isDown = false;
+      wrapper.style.cursor = 'grab';
+    });
+
+    wrapper.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - wrapper.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      wrapper.scrollLeft = scrollLeftPos - walk;
+    });
+  </script>
+</body>
+</html>

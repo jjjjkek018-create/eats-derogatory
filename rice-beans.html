@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="recipe-id" content="rice-beans">
+  <title>garlicky rice with white beans, crispy egg, spiced yogurt & chile-honey — eats. (derogatory)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recipe-page { max-width: 800px; margin: 0 auto; padding: 24px 0 48px; }
+    .recipe-header { margin-bottom: 32px; }
+    .recipe-header .back-link { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-medium); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; transition: color 0.25s; }
+    .recipe-header .back-link:hover { color: var(--accent-coral); }
+    .recipe-header h1 { font-family: 'Viaoda Libre', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; color: var(--text-dark); line-height: 1.2; margin-bottom: 8px; }
+    .recipe-header .meta-line { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.85rem; color: var(--text-light); font-style: italic; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .serving-toggle { display: inline-flex; align-items: center; gap: 8px; background: var(--milk); border: 1px solid var(--border-soft); border-radius: 30px; padding: 4px; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; }
+    .serving-toggle button { background: none; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--text-medium); transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+    .serving-toggle button:hover { background: var(--tile-green); color: var(--text-dark); }
+    .serving-toggle .count { font-weight: 600; color: var(--text-dark); min-width: 20px; text-align: center; }
+    .recipe-image { width: 100%; height: 360px; background-size: cover; background-position: center; border-radius: var(--radius-tile); margin-bottom: 32px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block { background: var(--cream); border-radius: var(--radius-tile); padding: 28px 24px; margin-bottom: 28px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
+    .section-block h2 { font-family: 'Viaoda Libre', serif; font-size: 1.5rem; font-weight: 400; color: var(--text-dark); margin-bottom: 16px; }
+    .section-block h3 { font-family: 'Montserrat Alternates', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); margin: 14px 0 8px; font-weight: 600; }
+    .section-block ul { list-style: none; padding: 0; }
+    .section-block li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 4px 0 4px 20px; position: relative; line-height: 1.5; }
+    .section-block li::before { content: '—'; position: absolute; left: 0; color: var(--border-strong); }
+    .section-block ol { padding-left: 24px; }
+    .section-block ol li { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); padding: 6px 0; line-height: 1.5; }
+    .section-block ol li::before { content: none; }
+    .section-block p { font-family: 'Neucha', cursive; font-size: 1.05rem; color: var(--text-medium); line-height: 1.5; margin: 8px 0; }
+    .info-box { background: var(--milk); border-radius: var(--radius-shelf); padding: 20px 22px; margin: 16px 0; border: 1px dashed var(--border-soft); }
+    .info-box p { font-family: 'Neucha', cursive; font-size: 1rem; color: var(--text-medium); line-height: 1.5; margin: 6px 0; }
+    .info-box strong { color: var(--text-dark); }
+    .ingredient-amount { font-weight: 600; color: var(--text-dark); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-family: 'Neucha', cursive; font-size: 0.95rem; }
+    table th { text-align: left; font-family: 'Montserrat Alternates', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-coral); padding: 6px 10px; border-bottom: 1px solid var(--border-soft); }
+    table td { padding: 6px 10px; color: var(--text-medium); border-bottom: 1px dotted var(--border-soft); }
+    table tr:last-child td { border-bottom: none; }
+    @media (max-width: 768px) { .recipe-image { height: 240px; } .section-block { padding: 20px 16px; } .recipe-header .meta-line { gap: 10px; } }
+    @media (max-width: 480px) { .recipe-image { height: 200px; } }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="toggle dark mode"><span class="icon">☀️</span><span>dark</span></button>
+  <div class="container">
+    <header>
+      <div class="shelf-top"></div>
+      <div class="header-content">
+        <h1 class="blog-title">eats. (derogatory)</h1>
+        <p class="tagline" data-lang="en">food that doesn't pretend</p>
+        <p class="tagline" data-lang="uk" style="display:none;">їжа без приколів</p>
+        <div class="shelf-divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+        <nav><ul>
+          <li><a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a></li>
+          <li><a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a></li>
+          <li><a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a></li>
+        </ul></nav>
+        <button class="theme-toggle" id="langToggle" style="position:static;margin-top:12px;" aria-label="switch language"><span>укр</span></button>
+      </div>
+    </header>
+    <main class="recipe-page">
+      <div class="recipe-header">
+        <a href="index.html" class="back-link" data-lang="en">← back to recipes</a>
+        <a href="index.html" class="back-link" data-lang="uk" style="display:none;">← назад до рецептів</a>
+        <h1 data-lang="en">Garlicky Rice with White Beans, Crispy Fried Egg, Spiced Yogurt & Chile-Honey</h1>
+        <h1 data-lang="uk" style="display:none;">Часниковий рис з білою квасолею, хрустким яйцем, пряним йогуртом і медово-чилі</h1>
+        <div class="meta-line">
+          <span data-lang="en">serves</span><span data-lang="uk" style="display:none;">порцій</span>
+          <div class="serving-toggle">
+            <button id="servingDown" aria-label="decrease servings">−</button>
+            <span class="count" id="servingCount">1</span>
+            <button id="servingUp" aria-label="increase servings">+</button>
+          </div>
+          <span data-lang="en">· 30 min</span><span data-lang="uk" style="display:none;">· 30 хв</span>
+        </div>
+      </div>
+      <div class="recipe-image" style="background-image:url('rice-beans.jpeg');" role="img" aria-label="garlicky rice with white beans and crispy fried egg"></div>
+
+      <section class="section-block" id="ingredientsSection"><h2 data-lang="en">Ingredients</h2><h2 data-lang="uk" style="display:none;">Інгредієнти</h2></section>
+
+      <section class="section-block"><h2 data-lang="en">Method</h2><h2 data-lang="uk" style="display:none;">Приготування</h2>
+        <h3 data-lang="en">1. Make the garlicky rice</h3><h3 data-lang="uk" style="display:none;">1. Зробіть часниковий рис</h3>
+        <p data-lang="en">Rinse rice until water runs clear. In a pot, melt a knob of butter over medium heat. Add minced garlic. Cook 30 seconds until fragrant, not brown. Add the rinsed rice. Stir to coat each grain in butter. Toast for 1 minute. Add water or broth according to your rice type. Add salt and a bay leaf. Bring to a boil. Reduce to a simmer. Cover. Cook until tender and liquid is absorbed. Remove bay leaf. Stir in another small knob of cold butter. Cover and keep warm.</p>
+        <p data-lang="uk" style="display:none;">Промийте рис до прозорої води. У каструлі розтопіть шматочок масла на середньому вогні. Додайте подрібнений часник. Готуйте 30 секунд до аромату. Додайте промитий рис. Перемішайте, щоб покрити зернятка маслом. Підсмажте 1 хвилину. Додайте воду або бульйон, сіль і лавровий лист. Доведіть до кипіння. Зменшіть до тихого кипіння. Накрийте. Готуйте до готовності. Вийміть лавровий лист. Вмішайте ще шматочок холодного масла. Тримайте в теплі.</p>
+        <h3 data-lang="en">2. Elevate the beans</h3><h3 data-lang="uk" style="display:none;">2. Покращте квасолю</h3>
+        <p data-lang="en">In a small saucepan, warm oil or butter over medium heat. Add finely diced onion. Cook until soft and translucent. Add minced garlic. Cook 30 seconds. Add a pinch of smoked paprika. Stir 10 seconds until fragrant. Pour in the white beans in tomato sauce. Add a splash of water to loosen. Add a tiny splash of vinegar or lemon juice to brighten. Simmer gently 5–10 minutes. Taste. Add salt and pepper as needed. Keep warm.</p>
+        <p data-lang="uk" style="display:none;">У маленькому сотейнику розігрійте олію або масло на середньому вогні. Додайте дрібно нарізану цибулю. Готуйте до м'якості та прозорості. Додайте подрібнений часник. Готуйте 30 секунд. Додайте дрібку копченої паприки. Перемішайте 10 секунд. Влийте білу квасолю в томатному соусі. Додайте краплю води для розрідження. Додайте крихітну краплю оцту або лимонного соку. Тихо кип'ятіть 5–10 хвилин. Скуштуйте. Додайте сіль і перець. Тримайте в теплі.</p>
+        <h3 data-lang="en">3. Make the spiced yogurt</h3><h3 data-lang="uk" style="display:none;">3. Зробіть пряний йогурт</h3>
+        <p data-lang="en">In a small bowl, whisk together Greek yogurt, a squeeze of lemon juice, a pinch of salt, and herbs. Add a teaspoon of water if needed to loosen. It should be pourable but thick enough to hold a ribbon. Set aside.</p>
+        <p data-lang="uk" style="display:none;">У маленькій мисці збийте грецький йогурт, краплю лимонного соку, дрібку солі та трави. Додайте чайну ложку води для розрідження. Має литися, але тримати стрічку. Відставте.</p>
+        <h3 data-lang="en">4. Make the chile-honey drizzle</h3><h3 data-lang="uk" style="display:none;">4. Зробіть медово-чилі drizzle</h3>
+        <p data-lang="en">In a small bowl or saucepan, warm honey with a pinch of chile flakes or a drop of hot sauce. Stir until fluid and glossy. Set aside. If it stiffens, warm again for a few seconds before drizzling.</p>
+        <p data-lang="uk" style="display:none;">У маленькій мисці або сотейнику прогрійте мед із дрібкою пластівців чилі або краплею гострого соусу. Перемішайте до блискучого стану. Відставте. Якщо загусне, прогрійте кілька секунд перед поливанням.</p>
+        <h3 data-lang="en">5. Fry the egg</h3><h3 data-lang="uk" style="display:none;">5. Підсмажте яйце</h3>
+        <p data-lang="en">Place a nonstick skillet over medium-high heat. Add a generous knob of butter. When it foams, crack in the eggs. Tilt the pan slightly. Spoon the hot butter over the whites to help them set while the yolks stay runny. The edges should become lacy, golden, and crisp. The yolks remain liquid. Season with salt and pepper. Remove from pan.</p>
+        <p data-lang="uk" style="display:none;">Поставте антипригарну сковорідку на середньо-високий вогонь. Додайте щедрий шматок масла. Коли спіниться, розбийте яйця. Нахиліть сковорідку. Поливайте білки гарячим маслом, поки жовтки залишаються рідкими. Краї мають стати мереживними, золотистими, хрусткими. Приправте сіллю та перцем. Зніміть зі сковорідки.</p>
+        <h3 data-lang="en">6. Assemble</h3><h3 data-lang="uk" style="display:none;">6. Зберіть</h3>
+        <p data-lang="en">Spoon garlicky rice into a warm shallow bowl. Spoon the beans and their sauce partially over and partially beside the rice. Don't cover all of it — you want to see the rice beneath. Place the crispy fried egg on top. Spoon or drizzle the spiced yogurt in a thick ribbon across or beside the egg. Drizzle the chile-honey in thin lines across the egg white. Scatter fresh herbs over everything. A final crack of black pepper. A pinch of flaky salt on the egg. Serve immediately.</p>
+        <p data-lang="uk" style="display:none;">Викладіть часниковий рис у теплу неглибоку миску. Викладіть квасолю з соусом частково на рис, частково поруч. Не накривайте все — ви хочете бачити рис знизу. Помістіть хрустке яйце зверху. Викладіть або полийте пряний йогурт товстою стрічкою поперек або поруч. Полийте медово-чилі тонкими лініями по білку. Посипте свіжою зеленню. Фінальний дотик чорного перцю. Дрібка пластівчастої солі на яйце. Подавайте негайно.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Short Version</h2><h2 data-lang="uk" style="display:none;">Коротка версія</h2>
+        <ol><li data-lang="en">Rinse rice. Sauté garlic in butter. Add rice, toast 1 min. Add water/broth + salt + bay leaf. Cook covered.</li><li data-lang="uk" style="display:none;">Промийте рис. Обсмажте часник у маслі. Додайте рис, підсмажте 1 хв. Додайте воду/бульйон + сіль + лавровий лист. Готуйте під кришкою.</li><li data-lang="en">Sauté onion + garlic + paprika. Add beans + splash water + vinegar. Simmer 5–10 min.</li><li data-lang="uk" style="display:none;">Обсмажте цибулю + часник + паприку. Додайте квасолю + воду + оцет. Кип'ятіть 5–10 хв.</li><li data-lang="en">Whisk yogurt + lemon + salt + herbs. Set aside.</li><li data-lang="uk" style="display:none;">Збийте йогурт + лимон + сіль + трави. Відставте.</li><li data-lang="en">Warm honey + chile. Set aside.</li><li data-lang="uk" style="display:none;">Прогрійте мед + чилі. Відставте.</li><li data-lang="en">Fry egg in butter until edges are crispy, yolk runny.</li><li data-lang="uk" style="display:none;">Підсмажте яйце на маслі до хрустких країв, рідкого жовтка.</li><li data-lang="en">Rice → beans → egg → yogurt → chile-honey → herbs → salt.</li><li data-lang="uk" style="display:none;">Рис → квасоля → яйце → йогурт → медово-чилі → зелень → сіль.</li></ol>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Presentation</h2><h2 data-lang="uk" style="display:none;">Подача</h2>
+        <p data-lang="en">Use a wide, shallow bowl. Spoon the rice first, then beans beside and slightly over the edge — don't bury the rice. Place the egg on top with the yolk centered and visible. Draw one confident ribbon of yogurt across the plate with the back of a spoon. Drizzle the chile-honey in thin lines so it catches the light. Scatter herbs last. Crack pepper over everything. A pinch of flaky salt directly on the yolk.</p>
+        <p data-lang="uk" style="display:none;">Використовуйте широку неглибоку миску. Спочатку викладіть рис, потім квасолю поруч і трохи через край — не ховайте рис. Помістіть яйце зверху жовтком по центру. Проведіть одну впевнену стрічку йогурту тильною стороною ложки. Полийте медово-чилі тонкими лініями. Зелень посипте останньою. Перець поверх усього. Дрібка пластівчастої солі прямо на жовток.</p>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Substitutes</h2><h2 data-lang="uk" style="display:none;">Заміни</h2>
+        <table><thead><tr><th data-lang="en">Instead of</th><th data-lang="uk" style="display:none;">Замість</th><th data-lang="en">Use</th><th data-lang="uk" style="display:none;">Використайте</th></tr></thead><tbody>
+          <tr><td data-lang="en">White beans in tomato sauce</td><td data-lang="uk" style="display:none;">Білої квасолі в томаті</td><td data-lang="en">Plain white beans + tomato paste thinned with water, or chickpeas in tomato sauce</td><td data-lang="uk" style="display:none;">Звичайна біла квасоля + томатна паста з водою, або нут у томаті</td></tr>
+          <tr><td data-lang="en">Greek yogurt</td><td data-lang="uk" style="display:none;">Грецького йогурту</td><td data-lang="en">Sour cream, kefir (thick), or labneh</td><td data-lang="uk" style="display:none;">Сметана, густий кефір або лабне</td></tr>
+          <tr><td data-lang="en">Crispy fried egg</td><td data-lang="uk" style="display:none;">Хрусткого смаженого яйця</td><td data-lang="en">Poached egg, soft-boiled egg, or jammy 6-minute egg</td><td data-lang="uk" style="display:none;">Яйце пашот, некруто або 6-хвилинне яйце</td></tr>
+          <tr><td data-lang="en">Rice</td><td data-lang="uk" style="display:none;">Рису</td><td data-lang="en">Quinoa, bulgur, couscous, or crusty bread</td><td data-lang="uk" style="display:none;">Кіноа, булгур, кускус або хрусткий хліб</td></tr>
+          <tr><td data-lang="en">Chile-honey</td><td data-lang="uk" style="display:none;">Медово-чилі</td><td data-lang="en">Hot sauce alone, chili oil, or maple syrup + cayenne</td><td data-lang="uk" style="display:none;">Просто гострий соус, олія чилі або кленовий сироп + кайєн</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="section-block"><h2 data-lang="en">Notes</h2><h2 data-lang="uk" style="display:none;">Нотатки</h2>
+        <div class="info-box">
+          <p data-lang="en">The basic version of this dish is rice, beans, egg, yogurt. The elevated version adds garlic and bay leaf to the rice, onion and smoked paprika to the beans, herbs and lemon to the yogurt, a chile-honey drizzle, and a crispy fried egg with lacy edges. A can of beans, a pot of rice, and an egg — built in layers, finished with intention. This is not a simple meal. This is a composed plate.</p>
+          <p data-lang="uk" style="display:none;">Базова версія цієї страви — рис, квасоля, яйце, йогурт. Покращена версія додає часник і лавровий лист до рису, цибулю та копчену паприку до квасолі, трави та лимон до йогурту, медово-чилі drizzle і хрустке смажене яйце з мереживними краями. Банка квасолі, каструля рису та яйце — побудовано шарами, завершено з наміром. Це не проста страва. Це скомпонована тарілка.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shelf-bottom"></div>
+      <div class="footer-content">
+        <div class="footer-brand">eats. (derogatory)</div>
+        <div class="footer-links">
+          <a href="index.html" data-lang="en">home</a><a href="index.html" data-lang="uk" style="display:none;">головна</a>
+          <a href="recipes.html" data-lang="en">recipes</a><a href="recipes.html" data-lang="uk" style="display:none;">рецепти</a>
+          <a href="about.html" data-lang="en">about</a><a href="about.html" data-lang="uk" style="display:none;">про нас</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="recipe-engine.js"></script>
+</body>
+</html>
